@@ -1,5 +1,6 @@
 
 using VetCare.Infrastructure;
+using VetCare.Infrastructure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,10 +8,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// Register infrastructure services.
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+// Initialize Identity roles.
+await IdentitySeeder.SeedRolesAsync(app.Services);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

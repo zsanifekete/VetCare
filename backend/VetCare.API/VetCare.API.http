@@ -1,0 +1,11 @@
+@VetCare.API_HostAddress = http://localhost:5197
+
+GET {{VetCare.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{VetCare.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

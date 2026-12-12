@@ -1,11 +1,32 @@
+
 @VetCare.API_HostAddress = http://localhost:5197
 
+### OpenAPI dokumentáció
 GET {{VetCare.API_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{VetCare.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Gazdi regisztráció
+POST {{VetCare.API_HostAddress}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Teszt",
+  "lastName": "Gazdi",
+  "email": "teszt.gazdi@example.com",
+  "password": "VetCareTest123!",
+  "confirmPassword": "VetCareTest123!",
+  "role": "PetOwner"
+}
 
 ###
+
+### Bejelentkezés
+POST {{VetCare.API_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "email": "teszt.gazdi@example.com",
+  "password": "WrongPassword123!"
+}

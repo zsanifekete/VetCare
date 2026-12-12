@@ -2,6 +2,8 @@
 using VetCare.API.Extensions;
 using VetCare.Infrastructure;
 using VetCare.Infrastructure.Identity;
+using VetCare.API.Services;
+using VetCare.Application.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();
 

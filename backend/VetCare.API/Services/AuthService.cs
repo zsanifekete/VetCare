@@ -4,6 +4,7 @@ using VetCare.Application.DTOs.Authentication;
 using VetCare.Application.Interfaces;
 using VetCare.Infrastructure.Identity;
 using VetCare.Application.Exceptions;
+using FluentValidation;
 
 namespace VetCare.API.Services;
 
@@ -11,18 +12,33 @@ public class AuthService : IAuthService
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IJwtTokenService _jwtTokenService;
+    private readonly IValidator<RegisterRequestDto> _registerValidator;
+    private readonly IValidator<LoginRequestDto> _loginValidator;
 
     public AuthService(
-        UserManager<ApplicationUser> userManager,
-        IJwtTokenService jwtTokenService)
+     UserManager<ApplicationUser> userManager,
+     IJwtTokenService jwtTokenService,
+     IValidator<RegisterRequestDto> registerValidator,
+     IValidator<LoginRequestDto> loginValidator)
     {
         _userManager = userManager;
         _jwtTokenService = jwtTokenService;
+        _registerValidator = registerValidator;
+        _loginValidator = loginValidator;
     }
 
     public async Task<AuthResponseDto> RegisterAsync(
         RegisterRequestDto request)
     {
+        var validationResult = await _registerValidator.ValidateAsync(request);
+
+        if (!validationResult.IsValid)
+        {
+            throw new ApplicationValidationException(
+                string.Join("; ", validationResult.Errors.Select(
+                    error => error.ErrorMessage)));
+        }
+
         if (request.Password != request.ConfirmPassword)
         {
             throw new ApplicationValidationException("Passwords do not match.");
@@ -75,6 +91,14 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(LoginRequestDto request)
     {
+        var validationResult = await _loginValidator.ValidateAsync(request);
+
+        if (!validationResult.IsValid)
+        {
+            throw new ApplicationValidationException(
+                string.Join("; ", validationResult.Errors.Select(
+                    error => error.ErrorMessage)));
+        }
         var user = await _userManager.FindByEmailAsync(request.Email);
 
         if (user is null || !user.IsActive)

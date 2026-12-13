@@ -1,15 +1,44 @@
 
+using Microsoft.OpenApi;
 using VetCare.API.Extensions;
-using VetCare.Infrastructure;
-using VetCare.Infrastructure.Identity;
 using VetCare.API.Services;
 using VetCare.Application.Interfaces;
+using VetCare.Infrastructure;
+using VetCare.Infrastructure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "VetCare API",
+        Version = "v1",
+        Description = "Veterinary clinic management API"
+    });
+
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Paste the token returned by /api/Auth/login or /api/Auth/register. Do not include the 'Bearer ' prefix."
+    });
+
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
+});
+
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
@@ -19,11 +48,14 @@ var app = builder.Build();
 
 // Initialize Identity roles.
 await IdentitySeeder.SeedRolesAsync(app.Services);
+await IdentitySeeder.SeedAdminAsync(app.Services);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

@@ -44,6 +44,21 @@ public static class AuthenticationExtensions
                         Encoding.UTF8.GetBytes(jwtKey)),
                     ClockSkew = TimeSpan.Zero
                 };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnAuthenticationFailed = context =>
+                    {
+                        var logger = context.HttpContext.RequestServices
+                            .GetRequiredService<ILoggerFactory>()
+                            .CreateLogger(nameof(AuthenticationExtensions));
+                        logger.LogWarning(
+                            "JWT validation failed: {FailureType}.",
+                            context.Exception.GetType().Name);
+
+                        return Task.CompletedTask;
+                    }
+                };
             });
 
         return services;

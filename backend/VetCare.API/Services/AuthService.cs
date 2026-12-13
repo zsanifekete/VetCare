@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using VetCare.Application.DTOs.Authentication;
 using VetCare.Application.Interfaces;
 using VetCare.Infrastructure.Identity;
+using VetCare.Application.Exceptions;
 
 namespace VetCare.API.Services;
 
@@ -24,20 +25,20 @@ public class AuthService : IAuthService
     {
         if (request.Password != request.ConfirmPassword)
         {
-            throw new InvalidOperationException("Passwords do not match.");
+            throw new ApplicationValidationException("Passwords do not match.");
         }
 
         if (request.Role != "PetOwner" && request.Role != "Assistant")
         {
-            throw new InvalidOperationException(
-                "Only PetOwner and Assistant roles are allowed during registration.");
+            throw new ApplicationValidationException(
+    "Only PetOwner and Assistant roles are allowed during registration.");
         }
 
         var existingUser = await _userManager.FindByEmailAsync(request.Email);
 
         if (existingUser is not null)
         {
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "A user with this email address already exists.");
         }
 
@@ -55,7 +56,7 @@ public class AuthService : IAuthService
 
         if (!result.Succeeded)
         {
-            throw new InvalidOperationException(
+            throw new ApplicationValidationException(
                 string.Join("; ", result.Errors.Select(error => error.Description)));
         }
 
@@ -113,7 +114,7 @@ public class AuthService : IAuthService
         return new AuthResponseDto
         {
             Token = token,
-            ExpiresAt = DateTime.UtcNow.AddMinutes(60),
+            ExpiresAt = expiresAt,
             UserId = user.Id,
             Email = user.Email ?? string.Empty,
             FirstName = user.FirstName,

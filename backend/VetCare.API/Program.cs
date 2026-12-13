@@ -6,6 +6,7 @@ using VetCare.Application.Interfaces;
 using VetCare.Infrastructure;
 using VetCare.Infrastructure.Identity;
 using VetCare.API.Configuration;
+using VetCare.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +59,8 @@ await IdentitySeeder.SeedRolesAsync(app.Services);
 await IdentitySeeder.SeedAdminAsync(app.Services);
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

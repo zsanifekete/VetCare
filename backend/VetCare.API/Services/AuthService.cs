@@ -106,7 +106,9 @@ public class AuthService : IAuthService
             LastName = user.LastName
         };
 
-        var token = _jwtTokenService.GenerateToken(tokenUser, roles);
+        var (token, expiresAt) = _jwtTokenService.GenerateToken(
+            tokenUser,
+            roles);
 
         return new AuthResponseDto
         {

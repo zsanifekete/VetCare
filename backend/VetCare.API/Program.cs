@@ -67,6 +67,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreatePetRequestValidator>();
 builder.Services.AddScoped<IPetService, PetService>();
+builder.Services.AddScoped<IOwnerService, OwnerService>();
 
 var app = builder.Build();
 

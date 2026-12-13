@@ -9,6 +9,8 @@ using VetCare.API.Configuration;
 using VetCare.API.Middleware;
 using FluentValidation;
 using VetCare.Application.Validators.Pets;
+using Microsoft.EntityFrameworkCore;
+using VetCare.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,14 +52,34 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 
-builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddJwtAuthentication(builder.Configuration);
+// Configure the database provider.
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    var connectionString = builder.Configuration
+        .GetConnectionString("DefaultConnection");
+
+    builder.Services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseNpgsql(connectionString));
+}
+
+builder.Services.AddInfrastructure(); builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreatePetRequestValidator>();
 builder.Services.AddScoped<IPetService, PetService>();
 
 var app = builder.Build();
+
+// Initialize the test database before Identity seeding.
+if (app.Environment.IsEnvironment("Testing"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    await dbContext.Database.EnsureCreatedAsync();
+}
 
 // Initialize Identity roles.
 await IdentitySeeder.SeedRolesAsync(app.Services);
@@ -81,3 +103,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }

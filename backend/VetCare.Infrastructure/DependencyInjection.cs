@@ -1,24 +1,15 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using VetCare.Infrastructure.Identity;
-using VetCare.Infrastructure.Persistence;
 
 namespace VetCare.Infrastructure;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+        this IServiceCollection services)
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
-
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql(connectionString));
-
         services
             .AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
@@ -30,7 +21,7 @@ public static class DependencyInjection
                 options.Password.RequireLowercase = true;
                 options.Password.RequireNonAlphanumeric = true;
             })
-            .AddEntityFrameworkStores<ApplicationDbContext>()
+            .AddEntityFrameworkStores<Persistence.ApplicationDbContext>()
             .AddDefaultTokenProviders();
 
         return services;

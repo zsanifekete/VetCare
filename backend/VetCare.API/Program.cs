@@ -5,8 +5,15 @@ using VetCare.API.Services;
 using VetCare.Application.Interfaces;
 using VetCare.Infrastructure;
 using VetCare.Infrastructure.Identity;
+using VetCare.API.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddOptions<JwtSettings>()
+    .Bind(builder.Configuration.GetSection(JwtSettings.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 // Add services to the container.
 builder.Services.AddControllers();

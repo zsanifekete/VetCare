@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212172829_InitialIdentitySchema";
+    public override string LastMigrationId => "20261213172240_AddPetEntity";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -159,6 +159,69 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("VetCare.Domain.Entities.Pet", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Breed")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.Property<string>("Color")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateOnly?>("DateOfBirth")
+                    .HasColumnType("date");
+
+                b.Property<string>("Gender")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("MicrochipNumber")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.Property<string>("OwnerId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Species")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<decimal?>("Weight")
+                    .HasPrecision(6, 2)
+                    .HasColumnType("numeric(6,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("MicrochipNumber")
+                    .IsUnique();
+
+                b.HasIndex("OwnerId");
+
+                b.ToTable("Pets");
+            });
+
         modelBuilder.Entity("VetCare.Infrastructure.Identity.ApplicationUser", b =>
             {
                 b.Property<string>("Id")
@@ -285,6 +348,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Pet", b =>
+            {
+                b.HasOne("VetCare.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 #pragma warning restore 612, 618

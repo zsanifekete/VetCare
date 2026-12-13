@@ -7,6 +7,8 @@ using VetCare.Infrastructure;
 using VetCare.Infrastructure.Identity;
 using VetCare.API.Configuration;
 using VetCare.API.Middleware;
+using FluentValidation;
+using VetCare.Application.Validators.Pets;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +54,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreatePetRequestValidator>();
+builder.Services.AddScoped<IPetService, PetService>();
 
 var app = builder.Build();
 

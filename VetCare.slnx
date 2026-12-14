@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="backend/VetCare.API/VetCare.API.csproj" />
+  <Project Path="backend/VetCare.Application/VetCare.Application.csproj" />
+  <Project Path="backend/VetCare.Domain/VetCare.Domain.csproj" />
+  <Project Path="backend/VetCare.Infrastructure/VetCare.Infrastructure.csproj" />
+  <Project Path="backend/VetCare.Tests/VetCare.Tests.csproj" />
+</Solution>

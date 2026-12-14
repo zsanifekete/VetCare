@@ -64,6 +64,7 @@ if (!builder.Environment.IsEnvironment("Testing"))
 
 builder.Services.AddInfrastructure(); builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreatePetRequestValidator>();
 builder.Services.AddScoped<IPetService, PetService>();

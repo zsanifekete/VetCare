@@ -20,7 +20,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Assistant,PetOwner")]
+    [Authorize(Roles = "Assistant,PetOwner")]
     public async Task<IActionResult> CreateAppointment(
         CreateAppointmentRequestDto request)
     {

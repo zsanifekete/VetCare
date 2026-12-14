@@ -21,7 +21,7 @@ public class VaccinationsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Veterinarian")]
+    [Authorize(Roles = "Veterinarian")]
     public async Task<ActionResult<VaccinationResponseDto>> Create(
         [FromBody] CreateVaccinationRequestDto request)
     {
@@ -81,7 +81,7 @@ public class VaccinationsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "Admin,Veterinarian")]
+    [Authorize(Roles = "Veterinarian")]
     public async Task<ActionResult<VaccinationResponseDto>> Update(
         Guid id,
         [FromBody] UpdateVaccinationRequestDto request)

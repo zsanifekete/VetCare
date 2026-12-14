@@ -21,7 +21,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Veterinarian")]
+    [Authorize(Roles = "Veterinarian")]
     public async Task<ActionResult<MedicalRecordResponseDto>> Create(
         [FromBody] CreateMedicalRecordRequestDto request)
     {
@@ -80,7 +80,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "Admin,Veterinarian")]
+    [Authorize(Roles = "Veterinarian")]
     public async Task<ActionResult<MedicalRecordResponseDto>> Update(
         Guid id,
         [FromBody] UpdateMedicalRecordRequestDto request)

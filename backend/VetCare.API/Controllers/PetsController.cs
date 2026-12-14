@@ -47,7 +47,7 @@ public class PetsController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Roles = "PetOwner,Assistant,Veterinarian")]
+    [Authorize(Roles = "Admin,PetOwner,Assistant,Veterinarian")]
     public async Task<IActionResult> GetPets()
     {
         string? ownerId = null;
@@ -68,7 +68,7 @@ public class PetsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = "PetOwner,Assistant,Veterinarian")]
+    [Authorize(Roles = "Admin,PetOwner,Assistant,Veterinarian")]
     public async Task<IActionResult> GetPetById(Guid id)
     {
         string? ownerId = null;

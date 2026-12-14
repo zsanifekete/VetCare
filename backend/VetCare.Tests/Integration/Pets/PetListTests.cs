@@ -139,6 +139,33 @@ public class PetListTests
         Assert.Contains(pets, pet => pet.Id == ownerBPet.Id);
     }
 
+    [Fact]
+    public async Task GetPets_AsAdmin_ShouldReturnOk()
+    {
+        using var factory = new VetCareWebApplicationFactory();
+        using var client = factory.CreateClient();
+
+        var loginResponse = await client.PostAsJsonAsync(
+            "/api/Auth/login",
+            new LoginRequestDto
+            {
+                Email = "admin@vetcare.test",
+                Password = "TestAdmin123!"
+            });
+
+        Assert.Equal(HttpStatusCode.OK, loginResponse.StatusCode);
+
+        var admin = await loginResponse.Content
+            .ReadFromJsonAsync<AuthResponseDto>();
+
+        Assert.NotNull(admin);
+        OwnerTestHelper.SetBearerToken(client, admin.Token);
+
+        var response = await client.GetAsync("/api/Pets");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
 
     [Fact]
     public async Task GetPets_AsPetOwner_ShouldNotReturnInactivePets()

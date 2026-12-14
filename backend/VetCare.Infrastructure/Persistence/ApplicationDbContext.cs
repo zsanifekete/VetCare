@@ -13,6 +13,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Examination> Examinations => Set<Examination>();
 
+    public DbSet<Appointment> Appointments => Set<Appointment>();
+
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
@@ -24,5 +26,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.ApplyConfiguration(new PetConfiguration());
         modelBuilder.ApplyConfiguration(new ExaminationConfiguration());
+        modelBuilder.ApplyConfiguration(new AppointmentConfiguration());
     }
 }

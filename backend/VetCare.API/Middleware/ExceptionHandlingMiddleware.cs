@@ -39,8 +39,13 @@ public class ExceptionHandlingMiddleware
         Exception exception)
     {
 
+
         var (statusCode, message) = exception switch
         {
+            ForbiddenException =>
+                (HttpStatusCode.Forbidden,
+                    exception.Message),
+
             UnauthorizedAccessException =>
                 (HttpStatusCode.Unauthorized,
                     "Authentication failed."),
@@ -61,6 +66,7 @@ public class ExceptionHandlingMiddleware
                 (HttpStatusCode.InternalServerError,
                     "An unexpected server error occurred.")
         };
+
 
         context.Response.StatusCode = (int)statusCode;
         context.Response.ContentType = "application/json";

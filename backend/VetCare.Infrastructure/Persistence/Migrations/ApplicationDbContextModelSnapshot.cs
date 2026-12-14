@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213225834_AddExaminations";
+    public override string LastMigrationId => "20261214130356_AddAppointments";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -157,6 +157,62 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("UserId", "LoginProvider", "Name");
 
                 b.ToTable("AspNetUserTokens");
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Appointment", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("AppointmentType")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("EndAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(4000)
+                    .HasColumnType("character varying(4000)");
+
+                b.Property<Guid>("PetId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Reason")
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
+
+                b.Property<DateTime>("StartAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("VeterinarianId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("PetId");
+
+                b.HasIndex("StartAt");
+
+                b.HasIndex("Status");
+
+                b.HasIndex("VeterinarianId");
+
+                b.ToTable("Appointments");
             });
 
         modelBuilder.Entity("VetCare.Domain.Entities.Examination", b =>
@@ -398,6 +454,21 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Appointment", b =>
+            {
+                b.HasOne("VetCare.Domain.Entities.Pet", null)
+                    .WithMany()
+                    .HasForeignKey("PetId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("VetCare.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("VeterinarianId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 

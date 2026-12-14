@@ -69,6 +69,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreatePetRequestValidator>(
 builder.Services.AddScoped<IPetService, PetService>();
 builder.Services.AddScoped<IExaminationService, ExaminationService>();
 builder.Services.AddScoped<IOwnerService, OwnerService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
 var app = builder.Build();
 

@@ -15,5 +15,7 @@ public class UserProfileDto
 
     public bool IsActive { get; set; }
 
+    public bool EmailConfirmed { get; set; }
+
     public DateTime CreatedAt { get; set; }
 }

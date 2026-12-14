@@ -31,7 +31,7 @@ public class PetDeactivationTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -76,7 +76,7 @@ public class PetDeactivationTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -154,7 +154,7 @@ public class PetDeactivationTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -200,7 +200,7 @@ public class PetDeactivationTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -304,7 +304,7 @@ public class PetDeactivationTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 

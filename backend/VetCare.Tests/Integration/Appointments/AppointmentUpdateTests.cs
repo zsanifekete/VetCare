@@ -293,10 +293,11 @@ public class AppointmentUpdateTests
 
         var secondPetRequest = new CreatePetRequestDto
         {
+            OwnerId = data.OwnerId,
             Name = "Bella",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Golden Retriever",
+            BreedId = GetBreedId("Golden Retriever"),
             DateOfBirth = new DateOnly(2022, 4, 10),
             Weight = 28m,
             Color = "Golden",
@@ -362,9 +363,9 @@ public class AppointmentUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Max",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2021, 5, 10),
             Weight = 25m,
             Color = "Golden",
@@ -414,6 +415,7 @@ public class AppointmentUpdateTests
 
         return new AppointmentUpdateTestData
         {
+            OwnerId = ownerAuth.UserId,
             OwnerToken = ownerAuth.Token,
             VeterinarianId = veterinarianAuth.UserId,
             VeterinarianToken = veterinarianAuth.Token,
@@ -461,6 +463,8 @@ public class AppointmentUpdateTests
 
     private sealed class AppointmentUpdateTestData
     {
+        public string OwnerId { get; init; } = string.Empty;
+
         public string OwnerToken { get; init; } = string.Empty;
 
         public string VeterinarianId { get; init; } = string.Empty;

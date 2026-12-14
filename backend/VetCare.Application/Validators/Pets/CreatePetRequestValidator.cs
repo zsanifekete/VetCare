@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿
+using FluentValidation;
 using VetCare.Application.DTOs.Pets;
 using VetCare.Domain.Enums;
 
@@ -12,17 +13,20 @@ public class CreatePetRequestValidator : AbstractValidator<CreatePetRequestDto>
             .NotEmpty()
             .MaximumLength(100);
 
-        RuleFor(p => p.Species)
-            .IsInEnum();
+        RuleFor(p => p.SpeciesId)
+            .NotEmpty()
+            .WithMessage("Species is required.");
 
-        RuleFor(p => p.Breed)
-            .MaximumLength(100);
+        RuleFor(p => p.BreedId)
+            .Must(id => !id.HasValue || id.Value != Guid.Empty)
+            .WithMessage("Invalid breed ID.");
 
         RuleFor(p => p.Gender)
             .IsInEnum();
 
         RuleFor(p => p.DateOfBirth)
-            .Must(date => !date.HasValue || date.Value <= DateOnly.FromDateTime(DateTime.UtcNow))
+            .Must(date => !date.HasValue ||
+                date.Value <= DateOnly.FromDateTime(DateTime.UtcNow))
             .WithMessage("Date of birth cannot be in the future.");
 
         RuleFor(p => p.Weight)

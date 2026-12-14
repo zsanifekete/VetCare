@@ -163,9 +163,9 @@ public class PetCreationTests
         return new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 25.5m,
             Color = "Golden",

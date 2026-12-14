@@ -59,7 +59,7 @@ public class PetListTests
         var request = new CreatePetRequestDto
         {
             Name = name,
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 

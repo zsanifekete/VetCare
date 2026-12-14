@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214144139_AddSpeciesAndBreeds";
+    public override string LastMigrationId => "20261214151225_RemoveLegacyPetSpeciesAndBreed";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -349,10 +349,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
 
-                b.Property<string>("Breed")
-                    .HasMaxLength(100)
-                    .HasColumnType("character varying(100)");
-
                 b.Property<Guid?>("BreedId")
                     .HasColumnType("uuid");
 
@@ -387,12 +383,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
-                b.Property<string>("Species")
-                    .IsRequired()
-                    .HasMaxLength(50)
-                    .HasColumnType("character varying(50)");
-
-                b.Property<Guid?>("SpeciesId")
+                b.Property<Guid>("SpeciesId")
                     .HasColumnType("uuid");
 
                 b.Property<DateTime?>("UpdatedAt")
@@ -694,7 +685,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("VetCare.Domain.Entities.Species", null)
                     .WithMany()
                     .HasForeignKey("SpeciesId")
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("VetCare.Domain.Entities.Vaccination", b =>

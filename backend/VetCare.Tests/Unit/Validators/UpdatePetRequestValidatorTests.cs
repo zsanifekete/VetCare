@@ -14,9 +14,9 @@ public class UpdatePetRequestValidatorTests
         return new UpdatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = Enum.GetValues<PetGender>().First(),
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 25.5m,
             Color = "Golden",
@@ -60,11 +60,11 @@ public class UpdatePetRequestValidatorTests
     public void Validate_InvalidSpecies_ShouldHaveError()
     {
         var dto = CreateValidDto();
-        dto.Species = (PetSpecies)999;
+        dto.SpeciesId = Guid.Empty;
 
         var result = _validator.Validate(dto);
 
-        Assert.Contains(result.Errors, error => error.PropertyName == nameof(dto.Species));
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(dto.SpeciesId));
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public class UpdatePetRequestValidatorTests
     public void Validate_NullOptionalFields_ShouldNotHaveErrors()
     {
         var dto = CreateValidDto();
-        dto.Breed = null;
+        dto.BreedId = null;
         dto.DateOfBirth = null;
         dto.Weight = null;
         dto.Color = null;

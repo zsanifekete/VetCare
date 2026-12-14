@@ -23,6 +23,7 @@ public sealed class DatabaseFixture : IDisposable
         Context = new ApplicationDbContext(options);
 
         Context.Database.EnsureCreated();
+        PetTestData.SeedAsync(Context).GetAwaiter().GetResult();
     }
 
     public void Dispose()

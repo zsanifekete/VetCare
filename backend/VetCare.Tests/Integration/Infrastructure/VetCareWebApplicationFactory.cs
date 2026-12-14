@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using VetCare.Infrastructure.Persistence;
+using VetCare.Tests.Helpers;
 
 namespace VetCare.Tests.Integration.Infrastructure;
 
@@ -19,6 +21,19 @@ public class VetCareWebApplicationFactory : WebApplicationFactory<Program>
     {
         _connection = new SqliteConnection("DataSource=:memory:");
         _connection.Open();
+    }
+
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        var host = base.CreateHost(builder);
+
+        using var scope = host.Services.CreateScope();
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
+
+        PetTestData.SeedAsync(dbContext).GetAwaiter().GetResult();
+
+        return host;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

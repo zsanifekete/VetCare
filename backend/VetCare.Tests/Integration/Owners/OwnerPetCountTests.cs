@@ -83,7 +83,7 @@ public class OwnerPetCountTests
         var request = new CreatePetRequestDto
         {
             Name = name,
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         var response = await client.PostAsJsonAsync(

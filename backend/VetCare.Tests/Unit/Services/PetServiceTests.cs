@@ -49,9 +49,9 @@ public class PetServiceTests : IDisposable
         return new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 25.5m,
             Color = "Golden",
@@ -183,7 +183,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             MicrochipNumber = "123456789012345"
         };
 
@@ -215,7 +215,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             IsActive = true
         };
 
@@ -223,7 +223,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             IsActive = false
         };
 
@@ -263,14 +263,14 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         var secondPet = new Pet
         {
             OwnerId = anotherOwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.AddRange(firstPet, secondPet);
@@ -296,7 +296,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);
@@ -351,7 +351,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = anotherOwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);
@@ -375,7 +375,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);
@@ -384,9 +384,9 @@ public class PetServiceTests : IDisposable
         var request = new UpdatePetRequestDto
         {
             Name = "  Morzsi  ",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Golden Retriever",
+            BreedId = GetBreedId("Golden Retriever"),
             Weight = 30m,
             Color = "Golden"
         };
@@ -397,7 +397,7 @@ public class PetServiceTests : IDisposable
         // Assert
         Assert.NotNull(result);
         Assert.Equal("Morzsi", result.Name);
-        Assert.Equal("Golden Retriever", result.Breed);
+        Assert.Equal("Golden Retriever", result.BreedName);
         Assert.Equal(30m, result.Weight);
         Assert.NotNull(result.UpdatedAt);
     }
@@ -427,7 +427,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = anotherOwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);
@@ -436,7 +436,7 @@ public class PetServiceTests : IDisposable
         var request = new UpdatePetRequestDto
         {
             Name = "Modified",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         // Act
@@ -471,7 +471,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             MicrochipNumber = "111111111111111"
         };
 
@@ -479,7 +479,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = anotherOwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             MicrochipNumber = "222222222222222"
         };
 
@@ -489,7 +489,7 @@ public class PetServiceTests : IDisposable
         var request = new UpdatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             MicrochipNumber = "222222222222222"
         };
 
@@ -511,7 +511,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = OwnerId,
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);
@@ -568,7 +568,7 @@ public class PetServiceTests : IDisposable
         {
             OwnerId = anotherOwnerId,
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First()
+            SpeciesId = DogSpeciesId
         };
 
         _database.Context.Pets.Add(pet);

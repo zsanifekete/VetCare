@@ -250,9 +250,9 @@ public class AppointmentQueryTests
         var request = new CreatePetRequestDto
         {
             Name = name,
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Mixed breed",
+            BreedId = GetBreedId("Mixed breed"),
             DateOfBirth = new DateOnly(2021, 5, 10),
             Weight = 15m,
             Color = "Brown",

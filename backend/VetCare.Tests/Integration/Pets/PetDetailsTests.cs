@@ -30,9 +30,9 @@ public class PetDetailsTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador"
+            BreedId = GetBreedId("Labrador")
         };
 
         var createResponse = await client.PostAsJsonAsync(
@@ -79,7 +79,7 @@ public class PetDetailsTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -149,7 +149,7 @@ public class PetDetailsTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -260,7 +260,7 @@ public class PetDetailsTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 

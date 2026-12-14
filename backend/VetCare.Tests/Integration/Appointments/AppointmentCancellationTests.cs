@@ -163,9 +163,9 @@ public class AppointmentCancellationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Max",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2021, 5, 10),
             Weight = 25m,
             Color = "Golden",

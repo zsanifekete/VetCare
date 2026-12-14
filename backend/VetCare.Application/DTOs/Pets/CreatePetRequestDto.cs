@@ -1,4 +1,5 @@
-﻿using VetCare.Domain.Enums;
+﻿
+using VetCare.Domain.Enums;
 
 namespace VetCare.Application.DTOs.Pets;
 
@@ -8,9 +9,9 @@ public class CreatePetRequestDto
 
     public string Name { get; set; } = string.Empty;
 
-    public PetSpecies Species { get; set; }
+    public Guid SpeciesId { get; set; }
 
-    public string? Breed { get; set; }
+    public Guid? BreedId { get; set; }
 
     public PetGender Gender { get; set; } = PetGender.Unknown;
 

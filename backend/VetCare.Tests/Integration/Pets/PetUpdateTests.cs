@@ -30,9 +30,9 @@ public class PetUpdateTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador"
+            BreedId = GetBreedId("Labrador")
         };
 
         var createResponse = await client.PostAsJsonAsync(
@@ -49,9 +49,9 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Max",
-            Species = createdPet.Species,
+            SpeciesId = createdPet.SpeciesId,
             Gender = PetGender.Male,
-            Breed = "Golden Retriever",
+            BreedId = GetBreedId("Golden Retriever"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 30.5m,
             Color = "Golden",
@@ -74,7 +74,7 @@ public class PetUpdateTests
         Assert.Equal(ownerAuth.UserId, updatedPet.OwnerId);
         Assert.Equal("Max", updatedPet.Name);
         Assert.Equal(PetGender.Male, updatedPet.Gender);
-        Assert.Equal("Golden Retriever", updatedPet.Breed);
+        Assert.Equal("Golden Retriever", updatedPet.BreedName);
         Assert.Equal(30.5m, updatedPet.Weight);
         Assert.Equal("Golden", updatedPet.Color);
         Assert.NotNull(updatedPet.UpdatedAt);
@@ -97,7 +97,7 @@ public class PetUpdateTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -121,7 +121,7 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Modified",
-            Species = createdPet.Species,
+            SpeciesId = createdPet.SpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -151,7 +151,7 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Modified",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -183,7 +183,7 @@ public class PetUpdateTests
         var firstPetRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
             MicrochipNumber = "111111111111111"
         };
@@ -202,7 +202,7 @@ public class PetUpdateTests
         var secondPetRequest = new CreatePetRequestDto
         {
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
             MicrochipNumber = "222222222222222"
         };
@@ -221,7 +221,7 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Morzsi",
-            Species = secondPet.Species,
+            SpeciesId = secondPet.SpeciesId,
             Gender = PetGender.Unknown,
             MicrochipNumber = firstPet.MicrochipNumber
         };
@@ -252,7 +252,7 @@ public class PetUpdateTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -293,9 +293,9 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Max",
-            Species = createdPet.Species,
+            SpeciesId = createdPet.SpeciesId,
             Gender = PetGender.Male,
-            Breed = "Golden Retriever"
+            BreedId = GetBreedId("Golden Retriever")
         };
 
         // Act
@@ -314,7 +314,7 @@ public class PetUpdateTests
         Assert.Equal(ownerAuth.UserId, updatedPet.OwnerId);
         Assert.Equal("Max", updatedPet.Name);
         Assert.Equal(PetGender.Male, updatedPet.Gender);
-        Assert.Equal("Golden Retriever", updatedPet.Breed);
+        Assert.Equal("Golden Retriever", updatedPet.BreedName);
     }
 
 
@@ -375,7 +375,7 @@ public class PetUpdateTests
         var createRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -414,7 +414,7 @@ public class PetUpdateTests
         var updateRequest = new UpdatePetRequestDto
         {
             Name = "Modified",
-            Species = createdPet.Species,
+            SpeciesId = createdPet.SpeciesId,
             Gender = PetGender.Unknown
         };
 

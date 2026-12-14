@@ -16,18 +16,8 @@ public class PetConfiguration : IEntityTypeConfiguration<Pet>
             .IsRequired()
             .HasMaxLength(100);
 
-        // Legacy properties: temporarily retained for data migration.
-        builder.Property(p => p.Species)
-            .IsRequired()
-            .HasConversion<string>()
-            .HasMaxLength(50);
-
-        builder.Property(p => p.Breed)
-            .HasMaxLength(100);
-
-        // New relational properties.
         builder.Property(p => p.SpeciesId)
-            .IsRequired(false);
+            .IsRequired();
 
         builder.Property(p => p.BreedId)
             .IsRequired(false);

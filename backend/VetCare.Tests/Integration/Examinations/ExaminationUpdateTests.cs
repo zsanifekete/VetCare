@@ -27,7 +27,7 @@ public class ExaminationUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -122,7 +122,7 @@ public class ExaminationUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Luna",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -194,7 +194,7 @@ public class ExaminationUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Morzsi",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -304,7 +304,7 @@ public class ExaminationUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 
@@ -376,7 +376,7 @@ public class ExaminationUpdateTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Luna",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown
         };
 

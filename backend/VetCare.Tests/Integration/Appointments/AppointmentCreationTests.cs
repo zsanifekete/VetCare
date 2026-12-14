@@ -25,9 +25,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 25.5m,
             Color = "Golden",
@@ -100,9 +100,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Bodri",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Labrador",
+            BreedId = GetBreedId("Labrador"),
             DateOfBirth = new DateOnly(2020, 5, 10),
             Weight = 25.5m,
             Color = "Golden",
@@ -158,9 +158,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Max",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "German Shepherd",
+            BreedId = GetBreedId("German Shepherd"),
             DateOfBirth = new DateOnly(2021, 3, 15),
             Weight = 30m,
             Color = "Black and tan",
@@ -230,9 +230,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Bella",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Golden Retriever",
+            BreedId = GetBreedId("Golden Retriever"),
             DateOfBirth = new DateOnly(2022, 4, 10),
             Weight = 28m,
             Color = "Golden",
@@ -312,9 +312,9 @@ public class AppointmentCreationTests
         var firstPetRequest = new CreatePetRequestDto
         {
             Name = "Max",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "German Shepherd",
+            BreedId = GetBreedId("German Shepherd"),
             DateOfBirth = new DateOnly(2021, 3, 15),
             Weight = 30m,
             Color = "Black and tan",
@@ -334,9 +334,9 @@ public class AppointmentCreationTests
         var secondPetRequest = new CreatePetRequestDto
         {
             Name = "Bella",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Golden Retriever",
+            BreedId = GetBreedId("Golden Retriever"),
             DateOfBirth = new DateOnly(2022, 4, 10),
             Weight = 28m,
             Color = "Golden",
@@ -406,9 +406,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Luna",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Border Collie",
+            BreedId = GetBreedId("Border Collie"),
             DateOfBirth = new DateOnly(2022, 6, 12),
             Weight = 20m,
             Color = "Black and white",
@@ -521,9 +521,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Rocky",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Bulldog",
+            BreedId = GetBreedId("Bulldog"),
             DateOfBirth = new DateOnly(2021, 8, 20),
             Weight = 24m,
             Color = "Brown",
@@ -584,9 +584,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Charlie",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Beagle",
+            BreedId = GetBreedId("Beagle"),
             DateOfBirth = new DateOnly(2022, 2, 15),
             Weight = 12m,
             Color = "Brown and white",
@@ -637,9 +637,9 @@ public class AppointmentCreationTests
         var petRequest = new CreatePetRequestDto
         {
             Name = "Charlie",
-            Species = Enum.GetValues<PetSpecies>().First(),
+            SpeciesId = DogSpeciesId,
             Gender = PetGender.Unknown,
-            Breed = "Beagle",
+            BreedId = GetBreedId("Beagle"),
             DateOfBirth = new DateOnly(2022, 2, 15),
             Weight = 12m,
             Color = "Brown and white",

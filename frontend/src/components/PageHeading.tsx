@@ -1,0 +1,3 @@
+import { Button, Typography } from '@mui/material';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
+export function PageHeading({eyebrow,title,description,action,onAction}:{eyebrow:string;title:string;description:string;action?:string;onAction?:()=>void}){return <div className="page-heading"><div><div className="eyebrow">{eyebrow}</div><Typography variant="h4" className="page-title">{title}</Typography><p className="page-description">{description}</p></div>{action&&<Button variant="contained" disableElevation startIcon={<AddRoundedIcon/>} onClick={onAction}>{action}</Button>}</div>}

@@ -1,0 +1,196 @@
+/* Shared small-screen refinements for public and signed-in VetCare pages. */
+html,
+body,
+#root{width:100%;min-width:320px;min-height:100%;overflow-x:hidden}
+img,svg{max-width:100%}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+.clinic-mobile-drawer-paper{width:min(88vw,370px);padding:16px;background:#fcfcfa!important}
+.clinic-mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:2px 3px 17px;border-bottom:1px solid #e8ebe5}
+.clinic-mobile-drawer-nav{display:flex;flex-direction:column;padding:13px 0}
+.clinic-mobile-drawer-nav>a{min-height:44px;padding:12px 10px;border-radius:10px;color:#40584b;text-decoration:none;font-size:14px;font-weight:700}
+.clinic-mobile-drawer-nav>a:hover{background:#f0f4ee}
+.clinic-mobile-drawer-nav>a.clinic-mobile-subnav{min-height:37px;padding:9px 10px 9px 24px;color:#708076;font-size:12px;font-weight:600}
+.clinic-mobile-drawer-nav>a.clinic-mobile-price-link{color:#397259}
+.clinic-mobile-drawer-actions{display:grid;gap:9px;margin-top:auto;padding-top:14px;border-top:1px solid #e8ebe5}
+.clinic-mobile-drawer-actions .MuiButton-root{min-height:44px;border-radius:24px;text-transform:none;font-weight:700}
+.clinic-mobile-drawer-actions .clinic-login{border:1px solid #e3e7e2;color:#38594a;background:#fff}
+.clinic-mobile-drawer-actions .clinic-booking{background:#226653}
+.clinic-price-card-list{display:none}
+@media(max-width:1100px){
+  .clinic-home{padding-right:clamp(20px,4vw,48px);padding-left:clamp(20px,4vw,48px)}
+  .clinic-about{gap:20px}
+  .clinic-about-action{align-items:flex-start}
+}
+@media(max-width:760px){
+  .clinic-home{padding-right:16px;padding-left:16px}
+  .clinic-header{height:74px;flex-wrap:nowrap;gap:7px}
+  .clinic-brand{gap:8px;min-width:0}
+  .clinic-brand-name{font-size:15px}
+  .clinic-brand-name small{font-size:6.5px;letter-spacing:1px}
+  .clinic-brand-icon{width:34px;height:34px;flex:0 0 34px}
+  .clinic-mobile-menu{display:inline-flex!important;min-width:40px!important;padding:7px!important;margin-left:auto!important;color:#456252!important;text-transform:none!important;font:700 11px 'DM Sans',Arial,sans-serif!important}
+  .clinic-mobile-menu svg{font-size:21px}
+  .clinic-header-actions{gap:6px;flex:0 0 auto}
+  .clinic-header-actions .MuiButton-root{height:37px;padding:0 11px;font-size:10px}
+  .clinic-header-actions .clinic-login{display:none}
+  .clinic-hero{min-height:0;padding:25px 20px 20px;gap:19px}
+  .clinic-hero h1{font-size:clamp(36px,9vw,46px);letter-spacing:-1.6px}
+  .clinic-hero-copy>p{font-size:13px}
+  .clinic-hero-photo{aspect-ratio:1.24}
+  .clinic-hero-photo .clinic-hero-booking-card{width:min(58%,260px);min-height:0;top:4%;right:4%;padding:9px 10px;gap:5px;border-radius:12px}
+  .clinic-hero-booking-copy{gap:3px}
+  .clinic-hero-booking-copy small{font-size:8px}
+  .clinic-hero-booking-copy strong{font-size:clamp(9px,2.7vw,12px)}
+  .clinic-hero-booking-copy em{font-size:7px}
+  .clinic-hero-booking-icon{width:27px;height:27px;flex-basis:27px}
+  .clinic-hero-booking-icon svg{font-size:16px}
+  .clinic-services{margin-top:24px}
+  .clinic-services-heading{align-items:flex-start}
+  .clinic-services-heading p{font-size:12px;line-height:1.5}
+  .clinic-section-label{font-size:9px}
+  .clinic-service-grid{gap:9px;padding-bottom:10px}
+  .clinic-service-grid>.clinic-service-link{flex-basis:min(84%,350px);min-height:94px;padding:15px;gap:12px}
+  .clinic-service-card h3{font-size:14px;line-height:1.35}
+  .clinic-service-card p{font-size:11px}
+  .clinic-service-link small{font-size:10px}
+  .clinic-home-prices{font-size:12px;line-height:1.6}
+  .clinic-about{padding:21px;margin-top:22px;gap:12px}
+  .clinic-about h2{font-size:22px}
+  .clinic-about>p{font-size:12px;line-height:1.7}
+  .clinic-about-action{display:grid;grid-template-columns:1fr;gap:10px}
+  .clinic-about-action .MuiButton-root{justify-content:center}
+  .clinic-about-more{font-size:12px}
+  .clinic-home-contact-preview{margin-top:20px;padding:19px 16px}
+  .clinic-home-contact-grid{grid-template-columns:1fr;gap:8px}
+  .clinic-home-contact-grid article{padding:13px}
+  .clinic-home-contact-grid h3{font-size:14px}
+  .clinic-home-contact-grid p{font-size:12px}
+  .clinic-home-contact-grid a{font-size:11px}
+  .clinic-footer{gap:12px}
+  .clinic-footer>span{font-size:10px}
+  .clinic-mobile-drawer-nav>a{font-size:15px}
+  .clinic-mobile-drawer-nav>a.clinic-mobile-subnav{font-size:13px}
+
+  /* Match the approved mobile mockup: full-width service descriptions stack vertically. */
+  .clinic-service-detail-grid{display:grid;grid-template-columns:1fr;gap:10px;overflow:visible;padding:0;scroll-snap-type:none}
+  .clinic-service-detail{width:100%;min-width:0;min-height:0;padding:18px;scroll-snap-align:none}
+  .clinic-service-detail h3{font-size:16px;line-height:1.4}
+  .clinic-service-detail>p{font-size:13px;line-height:1.7}
+  .clinic-service-detail ul{font-size:12px;line-height:1.85}
+  .clinic-example-price{font-size:12px;line-height:1.5}
+  .clinic-service-more{font-size:11px}
+  .clinic-service-hero-note,.clinic-price-hero-card{padding:18px}
+  .clinic-service-hero-note strong,.clinic-price-hero-card strong{font-size:20px}
+  .clinic-subpage-heading h2,.clinic-price-heading h2{font-size:22px}
+
+  /* A compact card list replaces the wide desktop price table on phones. */
+  .clinic-price-table-wrap{display:none}
+  .clinic-price-card-list{display:grid;gap:9px}
+  .clinic-price-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #e6eae4;border-radius:13px;background:#fff}
+  .clinic-price-card>div{min-width:0}
+  .clinic-price-card span,.clinic-price-card small{display:block;color:#819087;font-size:10px;line-height:1.5}
+  .clinic-price-card h3{margin:4px 0;color:#31483b;font:800 13px/1.4 Manrope,Arial,sans-serif}
+  .clinic-price-card>strong{flex:0 0 auto;color:#226653;font-size:12px;text-align:right}
+  .clinic-price-filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .clinic-price-filters button{flex:0 0 auto;min-height:38px;font-size:11px}
+  .clinic-price-actions{align-items:stretch;flex-direction:column}
+  .clinic-price-actions>a{text-align:center;padding:9px}
+  .clinic-contact-info-grid{grid-template-columns:1fr}
+  .clinic-contact-info-card{min-height:0;padding:15px}
+  .clinic-contact-info-card h2{font-size:14px}
+  .clinic-contact-info-card p{font-size:12px}
+  .clinic-contact-booking-card h2{font-size:21px}
+  .clinic-contact-booking-card>p{font-size:12px}
+  .clinic-contact-location-heading>span{font-size:11px}
+  .clinic-approach-grid{grid-template-columns:1fr}
+  .clinic-team-grid{grid-template-columns:1fr}
+  .clinic-team-card{min-height:0;padding:16px}
+  .clinic-team-card h3{font-size:14px}
+  .clinic-team-card>p{font-size:11px}
+  .clinic-visit-meta>span{font-size:11px}
+  .clinic-about-section-heading h2{font-size:23px}
+}
+@media(max-width:430px){
+  .clinic-home{padding-right:12px;padding-left:12px}
+  .clinic-header{gap:4px}
+  .clinic-brand-name{font-size:14px}
+  .clinic-brand-name small{display:none}
+  .clinic-mobile-menu{min-width:38px!important;padding:6px!important}
+  .clinic-mobile-menu span{display:none}
+  .clinic-header-actions .clinic-booking{padding:0 9px;font-size:9px}
+  .clinic-hero{padding:21px 16px 17px}
+  .clinic-hero-actions .MuiButton-root{height:42px;padding:0 17px;font-size:11px}
+  .clinic-services-heading{gap:7px}
+  .clinic-all-services{font-size:10px}
+  .clinic-fiction-banner{font-size:10px}
+  .clinic-team-section{padding:18px}
+}
+@media(max-width:760px){
+  body{overflow-x:hidden}
+  .desktop-drawer{display:none!important}
+  .mobile-drawer{display:block!important}
+  .mobile-drawer .MuiDrawer-paper{width:min(84vw,290px);max-width:290px}
+  .main-shell{width:100%;margin-left:0;min-width:0}
+  .topbar{height:62px;padding:0 12px;gap:6px}
+  .topbar-left{min-width:0;flex:1}
+  .breadcrumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+  .breadcrumb span{margin:0 5px}
+  .topbar-actions{flex:0 0 auto}
+  .profile-menu{padding:2px!important}
+  .user-avatar{width:34px!important;height:34px!important}
+  .page-content{width:100%;max-width:100%;padding:18px 13px 30px;overflow-x:hidden}
+  .page-heading{gap:12px;margin-bottom:18px}
+  .page-title{font-size:24px!important;line-height:1.2!important}
+  .page-description{font-size:12px;line-height:1.55}
+  .page-heading .MuiButton-root{min-height:44px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dashboard-grid,.profile-grid,.pet-detail-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .welcome-row{min-height:168px;padding:20px 16px}
+  .welcome-row h1{max-width:65%;font-size:22px;line-height:1.2}
+  .welcome-row p{max-width:65%;font-size:11px}
+  .welcome-illustration{right:-15px;transform:scale(.82);transform-origin:top right}
+  .panel .MuiCardContent-root{padding:13px!important}
+  .panel-heading{align-items:flex-start;flex-wrap:wrap;margin-bottom:11px}
+  .panel-heading h2{font-size:14px}
+  .appointment-row{gap:8px;padding:10px 0}
+  .appointment-info strong,.activity-info strong{font-size:11px}
+  .appointment-info span,.activity-info span{font-size:10px}
+  .dashboard-cta{align-items:flex-start;flex-direction:column}
+  .dashboard-cta .MuiButton-root{width:100%;min-height:42px}
+  .table-card .MuiCardContent-root{padding:0!important}
+  .table-toolbar{align-items:stretch;flex-direction:column;gap:10px;padding:13px}
+  .table-toolbar>div{font-size:10px}
+  .table-toolbar .MuiTextField-root{width:100%;max-width:none}
+  .table-toolbar .MuiInputBase-root{min-height:42px;font-size:12px}
+  .table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-bottom:1px solid #eef0ea}
+  .data-table{min-width:680px}
+  .data-table th{height:42px;padding:0 12px;font-size:9px}
+  .data-table td{height:58px;padding:7px 12px;font-size:11px}
+  .table-scroll:after{content:"Húzza oldalra a további oszlopokért";display:block;padding:7px 12px;color:#89948d;font-size:9px}
+  .form-two{flex-direction:column;gap:13px}
+  .MuiDialog-container{align-items:flex-end!important}
+  .MuiDialog-paper{width:calc(100% - 18px)!important;max-width:560px!important;max-height:calc(100% - 18px)!important;margin:9px!important;border-radius:18px!important}
+  .MuiDialogTitle-root{padding:19px 18px 12px!important;font-size:18px!important;line-height:1.35}
+  .MuiDialogContent-root{padding:9px 18px 15px!important}
+  .MuiDialogActions-root{padding:11px 14px max(12px,env(safe-area-inset-bottom))!important;gap:7px;flex-wrap:wrap}
+  .MuiDialogActions-root .MuiButton-root{min-height:42px;flex:1 1 auto}
+  .dialog-form{gap:12px}
+  .detail-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:10px}
+  .detail-facts strong{overflow-wrap:anywhere}
+  .timeline-item{gap:10px}
+  .vaccine-row{gap:8px;align-items:flex-start}
+  .vaccine-due{max-width:42%;overflow-wrap:anywhere}
+  .loading{min-height:150px}
+}
+@media(max-width:390px){
+  .page-content{padding-right:10px;padding-left:10px}
+  .stats-grid{grid-template-columns:1fr}
+  .stat-card .MuiCardContent-root{display:flex;align-items:center;justify-content:space-between}
+  .stat-value{margin:0;font-size:23px}
+  .stat-note{display:none}
+  .welcome-row h1{font-size:20px}
+  .welcome-illustration{opacity:.72;right:-28px}
+  .clinic-hero h1{font-size:36px}
+  .clinic-price-card{align-items:flex-start;flex-direction:column;gap:5px}
+  .clinic-price-card>strong{text-align:left}
+}

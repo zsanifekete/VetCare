@@ -1,0 +1,40 @@
+.app-shell{background:#fbfaf6;color:#2c493a}
+.desktop-drawer .MuiDrawer-paper,.mobile-drawer .MuiDrawer-paper{background:#f2f4ee;border-right:1px solid #e3e7dd}
+.sidebar-inner .brand{color:#244b3d}
+.sidebar-inner .brand-icon{background:#226653}
+.sidebar-inner .nav-caption{color:#909990}
+.sidebar-inner .nav-item{color:#52645a!important}
+.sidebar-inner .nav-item .MuiListItemIcon{color:#78867e}
+.sidebar-inner .nav-item.active{color:#245a45!important;background:#dfeae1!important}
+.sidebar-inner .nav-item.active .MuiListItemIcon{color:#2a694f}
+.sidebar-inner .help-card{background:#e8eee5;border-color:#dfe6dc}
+.sidebar-inner .help-card:after{border-color:#d0ded0}
+.sidebar-inner .help-paw{color:#b98461}
+.sidebar-inner .sidebar-foot{color:#8e9991}
+.main-shell{background:#fbfaf6}
+.main-shell .topbar{background:rgba(255,255,255,.92);border-bottom-color:#e8e8df}
+.main-shell .breadcrumb{color:#89958d}
+.main-shell .breadcrumb b{color:#455c4f}
+.main-shell .today-pill{background:#f0f3ed;color:#68776d}
+.main-shell .online-dot{background:#568267}
+.main-shell .user-avatar{background:#f0e5d6!important;color:#956d4b!important}
+.page-content{color:#2c493a}
+.page-content .page-heading .eyebrow,.page-content .eyebrow{color:#87938b}
+.page-content .page-title{color:#263f34}
+.page-content .page-description{color:#7b877f}
+.app-shell .MuiCard-root{border:1px solid #e9e9e1;box-shadow:0 3px 14px rgba(48,65,49,.035);background:#fff}
+.app-shell .MuiButton-contained{background:#226653;color:#fff}
+.app-shell .MuiButton-contained:hover{background:#194f40}
+.app-shell .MuiButton-text,.app-shell .row-link{color:#47735a}
+.app-shell .data-table th{color:#89948d}
+.app-shell .data-table tbody tr{border-color:#eff0ea}
+.app-shell .active-pill{background:#e9f2e9;color:#4c785d}
+.app-shell .active-pill.inactive{background:#f6e8e4;color:#a8655d}
+.app-shell .count-pill{background:#f5f2e9;color:#91754c}
+.app-shell .panel-heading h2,.app-shell .panel-title{color:#2e493a}
+.app-shell .MuiOutlinedInput-root{border-radius:10px}
+.app-shell .MuiOutlinedInput-notchedOutline{border-color:#dfe4dc}
+.app-shell .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline{border-color:#91a996}
+.app-shell .MuiDialog-paper{border:1px solid #e9e9e1;border-radius:17px;background:#fff}
+.app-shell .dialog-form .MuiTextField-root{margin-bottom:2px}
+@media(max-width:640px){.main-shell .topbar{padding:0 15px}.page-content{background:#fbfaf6}}

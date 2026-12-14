@@ -1,0 +1,8 @@
+import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
+import { apiService } from './api';
+import type { AuthResponse, RegistrationResponse, User } from './types';
+interface AuthValue { user:User|null; login:(email:string,password:string)=>Promise<void>; register:(input:{firstName:string;lastName:string;email:string;password:string;confirmPassword:string})=>Promise<RegistrationResponse>; logout:()=>void }
+const Context=createContext<AuthValue|null>(null);
+function readUser():User|null { try { const raw=localStorage.getItem('vetcare-user'); return raw?JSON.parse(raw) as User:null; } catch{return null;} }
+export function AuthProvider({children}:PropsWithChildren){const [user,setUser]=useState<User|null>(readUser); const save=(data:AuthResponse)=>{localStorage.setItem('vetcare-token',data.token); const next={userId:data.userId,email:data.email,firstName:data.firstName,lastName:data.lastName,roles:data.roles};localStorage.setItem('vetcare-user',JSON.stringify(next));setUser(next);}; const logout=()=>{localStorage.removeItem('vetcare-token');localStorage.removeItem('vetcare-user');setUser(null);}; useEffect(()=>{window.addEventListener('vetcare:unauthorized',logout);return()=>window.removeEventListener('vetcare:unauthorized',logout);},[]);const value=useMemo<AuthValue>(()=>({user,login:async(email,password)=>save(await apiService.login({email,password})),register:async(input)=>apiService.register(input),logout}),[user]);return <Context.Provider value={value}>{children}</Context.Provider>;}
+export function useAuth(){const value=useContext(Context);if(!value)throw new Error('useAuth must be used inside AuthProvider');return value;}

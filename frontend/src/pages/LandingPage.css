@@ -1,0 +1,61 @@
+.clinic-home{min-height:100vh;padding:0 clamp(22px,5vw,76px);background:#fcfcfa;color:#233f34;font-family:'DM Sans',Arial,sans-serif}
+.clinic-header{height:102px;max-width:1380px;margin:0 auto;display:flex;align-items:center;gap:32px}
+.clinic-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#203f34;flex-shrink:0}
+.clinic-brand-icon{width:39px;height:39px;border-radius:13px;background:#226653;color:#fff;display:grid;place-items:center}
+.clinic-brand-icon svg{font-size:23px}
+.clinic-brand-name{font:800 17px/1.1 Manrope,Arial,sans-serif;letter-spacing:-.3px}
+.clinic-brand-name small{display:block;margin-top:4px;font:700 8px/1 'DM Sans',Arial,sans-serif;letter-spacing:1.45px;color:#85918a}
+.clinic-nav{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3.2vw,48px);margin-left:auto}
+.clinic-nav a,.clinic-footer>a{font-size:12px;font-weight:600;text-decoration:none;color:#596a61;transition:color .18s ease}
+.clinic-nav a:hover,.clinic-footer>a:hover{color:#226653}
+.clinic-header-actions{display:flex;align-items:center;gap:10px;margin-left:clamp(12px,3vw,44px)}
+.clinic-header-actions .MuiButton-root{height:41px;border-radius:22px;padding:0 20px;text-transform:none;font:700 11px 'DM Sans',Arial,sans-serif;white-space:nowrap}
+.clinic-header-actions .clinic-login{border:1px solid #e3e7e2;color:#38594a;background:#fff}
+.clinic-header-actions .clinic-booking,.clinic-hero-actions .MuiButton-root,.clinic-about-action .MuiButton-root{background:#226653;color:#fff}
+.clinic-hero{max-width:1380px;min-height:510px;margin:0 auto;padding:20px 34px 20px 48px;display:grid;grid-template-columns:minmax(370px,.95fr) minmax(0,1.05fr);align-items:center;gap:32px;border-radius:27px;background:linear-gradient(112deg,#f4f2eb 0%,#e9eee5 100%)}
+.clinic-hero-copy{padding:10px 0}
+.clinic-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:18px;background:#e4eee8;color:#557164;font-size:9px;line-height:1;font-weight:800;letter-spacing:1px}
+.clinic-eyebrow i{width:7px;height:7px;border-radius:50%;background:#c88766}
+.clinic-hero h1{margin:31px 0 16px;font:800 clamp(39px,4vw,53px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-2px;color:#233f34}
+.clinic-hero h1 em{font-style:normal;color:#4d806a}
+.clinic-hero-copy>p{margin:0;color:#6b766f;font-size:13px;line-height:1.75}
+.clinic-hero-actions{display:flex;align-items:center;gap:22px;margin-top:28px;flex-wrap:wrap}
+.clinic-hero-actions .MuiButton-root,.clinic-about-action .MuiButton-root{height:44px;border-radius:24px;padding:0 22px;text-transform:none;font:700 11px 'DM Sans',Arial,sans-serif}
+.clinic-hero-actions .MuiButton-root:hover,.clinic-header-actions .clinic-booking:hover,.clinic-about-action .MuiButton-root:hover{background:#194f40}
+.clinic-secondary-link{font-size:11px;font-weight:700;color:#416653;text-decoration:none}
+.clinic-secondary-link:hover{text-decoration:underline}
+.clinic-hero-photo{position:relative;height:auto;aspect-ratio:510/411;overflow:hidden;border-radius:19px;box-shadow:0 12px 30px rgba(37,76,58,.12);background:#e5ebe3}
+.clinic-hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:inherit}
+.clinic-hero-photo .clinic-hero-booking-card{position:absolute;z-index:2;top:4%;right:4%;width:37%;min-height:18%;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid rgba(222,224,216,.9);border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 8px 22px rgba(38,51,42,.16);color:#294a3a;text-align:left;text-transform:none;transition:box-shadow .18s ease,transform .18s ease,background .18s ease}
+.clinic-hero-photo .clinic-hero-booking-card:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 28px rgba(38,51,42,.22)}
+.clinic-hero-booking-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
+.clinic-hero-booking-copy small{color:#7d8981;font:700 clamp(8px,.72vw,10px) 'DM Sans',Arial,sans-serif;letter-spacing:.5px}
+.clinic-hero-booking-copy strong{color:#294a3a;font:800 clamp(11px,1vw,14px) Manrope,Arial,sans-serif;white-space:nowrap}
+.clinic-hero-booking-copy em{color:#77827c;font:500 clamp(8px,.72vw,10px) 'DM Sans',Arial,sans-serif;font-style:normal;white-space:nowrap}
+.clinic-hero-booking-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:50%;background:#f1f5f0;color:#3c715b}
+.clinic-hero-booking-icon svg{font-size:18px}
+.clinic-services{max-width:1380px;margin:42px auto 0}
+.clinic-section-label{margin:0 0 17px;color:#829087;font-size:9px;font-weight:800;letter-spacing:1.7px}
+.clinic-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.4vw,50px)}
+.clinic-service-card{min-height:109px;padding:20px 18px;display:flex;align-items:center;gap:14px;border:1px solid #e7eae5;border-radius:17px;background:#fff;box-shadow:0 3px 12px rgba(40,61,48,.025)}
+.clinic-service-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#e8f2eb;color:#54836b}
+.clinic-service-icon svg{font-size:17px}
+.clinic-service-icon-1{background:#fbede3;color:#b78461}
+.clinic-service-icon-2{background:#f7efdf;color:#a9844f}
+.clinic-service-card h3{margin:0 0 6px;font:800 12px Manrope,Arial,sans-serif;color:#31483b}
+.clinic-service-card p{margin:0;color:#7a857e;font-size:10px;line-height:1.5}
+.clinic-about{max-width:1380px;margin:36px auto 0;padding:27px 30px;display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;gap:32px;border-radius:19px;background:#f4f6f1}
+.clinic-about .clinic-section-label{margin-bottom:8px}
+.clinic-about h2{margin:0;font:800 21px/1.22 Manrope,Arial,sans-serif;letter-spacing:-.4px;color:#284b3c}
+.clinic-about>p{margin:0;color:#728078;font-size:11px;line-height:1.75}
+.clinic-about-action .MuiButton-root{white-space:nowrap}
+.clinic-footer{max-width:1380px;min-height:88px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.clinic-footer .clinic-brand-icon{width:33px;height:33px;border-radius:11px}
+.clinic-footer .clinic-brand-name{font-size:15px}
+.clinic-footer .clinic-brand-name small{font-size:7px}
+.clinic-footer>span{font-size:10px;color:#89958d}
+.clinic-footer>a{font-size:10px}
+@media(max-width:1050px){.clinic-header{gap:20px}.clinic-nav{gap:19px}.clinic-header-actions{margin-left:4px}.clinic-hero{grid-template-columns:.9fr 1.1fr;padding-left:34px;gap:22px}.clinic-hero h1{font-size:43px}.clinic-about{grid-template-columns:1fr 1.4fr}.clinic-about-action{grid-column:2}}
+@media(max-width:760px){.clinic-home{padding:0 18px}.clinic-header{height:82px;flex-wrap:wrap;justify-content:space-between;gap:12px}.clinic-nav{display:none}.clinic-header-actions{margin-left:auto}.clinic-header-actions .MuiButton-root{height:38px;padding:0 14px}.clinic-brand-icon{width:36px;height:36px}.clinic-hero{padding:31px 24px 24px;grid-template-columns:1fr;gap:25px;border-radius:22px}.clinic-hero-copy{padding:0}.clinic-hero h1{font-size:clamp(39px,9vw,50px);margin:23px 0 13px}.clinic-hero-photo{height:auto;aspect-ratio:1.24}.clinic-hero-actions{gap:14px;margin-top:21px}.clinic-services{margin-top:29px}.clinic-service-grid{grid-template-columns:1fr;gap:11px}.clinic-service-card{min-height:82px;padding:14px 17px}.clinic-about{grid-template-columns:1fr;gap:13px;padding:23px;margin-top:25px}.clinic-about-action{grid-column:auto}.clinic-footer{padding:21px 0;flex-wrap:wrap;justify-content:flex-start}.clinic-footer>span{order:3;flex:1 0 100%}.clinic-footer>a{margin-left:auto}}
+@media(max-width:410px){.clinic-header-actions{gap:6px}.clinic-header-actions .MuiButton-root{font-size:10px;padding:0 11px}.clinic-header-actions .clinic-login{display:none}.clinic-hero{padding:25px 18px 19px}.clinic-hero-actions{align-items:flex-start;flex-direction:column}.clinic-hero-photo{aspect-ratio:1.12}.clinic-footer>a{margin-left:0}}
+@media(max-width:760px){.clinic-hero-photo .clinic-hero-booking-card{width:min(54%,255px);min-height:0;padding:10px 12px;border-radius:13px}.clinic-hero-booking-copy{gap:3px}.clinic-hero-booking-icon{width:29px;height:29px;flex-basis:29px}}

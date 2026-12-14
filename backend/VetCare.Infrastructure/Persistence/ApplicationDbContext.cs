@@ -15,6 +15,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Appointment> Appointments => Set<Appointment>();
 
+    public DbSet<MedicalRecord> MedicalRecords => Set<MedicalRecord>();
+
+    public DbSet<Vaccination> Vaccinations => Set<Vaccination>();
+
+    public DbSet<Species> Species => Set<Species>();
+
+    public DbSet<Breed> Breeds => Set<Breed>();
+
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
@@ -27,5 +35,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.ApplyConfiguration(new PetConfiguration());
         modelBuilder.ApplyConfiguration(new ExaminationConfiguration());
         modelBuilder.ApplyConfiguration(new AppointmentConfiguration());
+        modelBuilder.ApplyConfiguration(new MedicalRecordConfiguration());
+        modelBuilder.ApplyConfiguration(new VaccinationConfiguration());
+        modelBuilder.ApplyConfiguration(new SpeciesConfiguration());
+        modelBuilder.ApplyConfiguration(new BreedConfiguration());
     }
 }

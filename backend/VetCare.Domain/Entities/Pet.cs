@@ -1,4 +1,5 @@
-﻿using VetCare.Domain.Enums;
+﻿
+using VetCare.Domain.Enums;
 
 namespace VetCare.Domain.Entities;
 
@@ -10,9 +11,15 @@ public class Pet
 
     public string Name { get; set; } = string.Empty;
 
+    // Legacy properties: a meglévő adatok migrációjáig megtartjuk.
     public PetSpecies Species { get; set; }
 
     public string? Breed { get; set; }
+
+    // New relational properties.
+    public Guid? SpeciesId { get; set; }
+
+    public Guid? BreedId { get; set; }
 
     public PetGender Gender { get; set; } = PetGender.Unknown;
 

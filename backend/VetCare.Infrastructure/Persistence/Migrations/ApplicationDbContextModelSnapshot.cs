@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214130356_AddAppointments";
+    public override string LastMigrationId => "20261214144139_AddSpeciesAndBreeds";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -215,6 +215,34 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Appointments");
             });
 
+        modelBuilder.Entity("VetCare.Domain.Entities.Breed", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)");
+
+                b.Property<Guid>("SpeciesId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("SpeciesId", "Name")
+                    .IsUnique();
+
+                b.ToTable("Breeds");
+            });
+
         modelBuilder.Entity("VetCare.Domain.Entities.Examination", b =>
             {
                 b.Property<Guid>("Id")
@@ -265,6 +293,56 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Examinations");
             });
 
+        modelBuilder.Entity("VetCare.Domain.Entities.MedicalRecord", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("CreatedByUserId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(4000)
+                    .HasColumnType("character varying(4000)");
+
+                b.Property<Guid>("PetId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("RecordType")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<DateTime>("RecordedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedByUserId");
+
+                b.HasIndex("PetId");
+
+                b.HasIndex("RecordedAt");
+
+                b.HasIndex("PetId", "RecordedAt");
+
+                b.ToTable("MedicalRecords");
+            });
+
         modelBuilder.Entity("VetCare.Domain.Entities.Pet", b =>
             {
                 b.Property<Guid>("Id")
@@ -274,6 +352,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Breed")
                     .HasMaxLength(100)
                     .HasColumnType("character varying(100)");
+
+                b.Property<Guid?>("BreedId")
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Color")
                     .HasMaxLength(50)
@@ -311,6 +392,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(50)
                     .HasColumnType("character varying(50)");
 
+                b.Property<Guid?>("SpeciesId")
+                    .HasColumnType("uuid");
+
                 b.Property<DateTime?>("UpdatedAt")
                     .HasColumnType("timestamp with time zone");
 
@@ -320,12 +404,95 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("BreedId");
+
                 b.HasIndex("MicrochipNumber")
                     .IsUnique();
 
                 b.HasIndex("OwnerId");
 
+                b.HasIndex("SpeciesId");
+
                 b.ToTable("Pets");
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Species", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Species");
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Vaccination", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("AdministeredAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime?>("NextDueDate")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(4000)
+                    .HasColumnType("character varying(4000)");
+
+                b.Property<Guid>("PetId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("VaccinationType")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<string>("VaccineName")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("VeterinarianId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("AdministeredAt");
+
+                b.HasIndex("NextDueDate");
+
+                b.HasIndex("PetId");
+
+                b.HasIndex("VeterinarianId");
+
+                b.HasIndex("PetId", "NextDueDate");
+
+                b.ToTable("Vaccinations");
             });
 
         modelBuilder.Entity("VetCare.Infrastructure.Identity.ApplicationUser", b =>
@@ -472,6 +639,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("VetCare.Domain.Entities.Breed", b =>
+            {
+                b.HasOne("VetCare.Domain.Entities.Species", null)
+                    .WithMany()
+                    .HasForeignKey("SpeciesId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("VetCare.Domain.Entities.Examination", b =>
             {
                 b.HasOne("VetCare.Domain.Entities.Pet", null)
@@ -487,11 +663,51 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
-        modelBuilder.Entity("VetCare.Domain.Entities.Pet", b =>
+        modelBuilder.Entity("VetCare.Domain.Entities.MedicalRecord", b =>
             {
                 b.HasOne("VetCare.Infrastructure.Identity.ApplicationUser", null)
                     .WithMany()
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("VetCare.Domain.Entities.Pet", null)
+                    .WithMany()
+                    .HasForeignKey("PetId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Pet", b =>
+            {
+                b.HasOne("VetCare.Domain.Entities.Breed", null)
+                    .WithMany()
+                    .HasForeignKey("BreedId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.HasOne("VetCare.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
                     .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("VetCare.Domain.Entities.Species", null)
+                    .WithMany()
+                    .HasForeignKey("SpeciesId")
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+        modelBuilder.Entity("VetCare.Domain.Entities.Vaccination", b =>
+            {
+                b.HasOne("VetCare.Domain.Entities.Pet", null)
+                    .WithMany()
+                    .HasForeignKey("PetId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("VetCare.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("VeterinarianId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });

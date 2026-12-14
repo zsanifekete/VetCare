@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using VetCare.Domain.Entities;
 using VetCare.Infrastructure.Identity;
@@ -15,6 +16,7 @@ public class PetConfiguration : IEntityTypeConfiguration<Pet>
             .IsRequired()
             .HasMaxLength(100);
 
+        // Legacy properties: temporarily retained for data migration.
         builder.Property(p => p.Species)
             .IsRequired()
             .HasConversion<string>()
@@ -22,6 +24,26 @@ public class PetConfiguration : IEntityTypeConfiguration<Pet>
 
         builder.Property(p => p.Breed)
             .HasMaxLength(100);
+
+        // New relational properties.
+        builder.Property(p => p.SpeciesId)
+            .IsRequired(false);
+
+        builder.Property(p => p.BreedId)
+            .IsRequired(false);
+
+        builder.HasOne<Species>()
+            .WithMany()
+            .HasForeignKey(p => p.SpeciesId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<Breed>()
+            .WithMany()
+            .HasForeignKey(p => p.BreedId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasIndex(p => p.SpeciesId);
+        builder.HasIndex(p => p.BreedId);
 
         builder.Property(p => p.Gender)
             .IsRequired()

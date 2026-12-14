@@ -30,8 +30,7 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequestDto>
             .WithMessage("Passwords do not match.");
 
         RuleFor(x => x.Role)
-            .NotEmpty()
-            .Must(role => role == "PetOwner" || role == "Assistant")
-            .WithMessage("Only PetOwner and Assistant roles are allowed during registration.");
+            .Must(role => string.IsNullOrWhiteSpace(role) || role == "PetOwner")
+            .WithMessage("Public registration is available for pet owners only.");
     }
 }

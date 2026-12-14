@@ -70,6 +70,13 @@ public static class IdentitySeeder
                     "The configured Admin email already belongs to a non-Admin user.");
             }
 
+            if (!existingUser.EmailConfirmed)
+            {
+                var confirmationToken = await userManager
+                    .GenerateEmailConfirmationTokenAsync(existingUser);
+                await userManager.ConfirmEmailAsync(existingUser, confirmationToken);
+            }
+
             return;
         }
 
@@ -77,6 +84,7 @@ public static class IdentitySeeder
         {
             UserName = email,
             Email = email,
+            EmailConfirmed = true,
             FirstName = firstName,
             LastName = lastName,
             IsActive = true,

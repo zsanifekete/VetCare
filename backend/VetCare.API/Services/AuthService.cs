@@ -5,6 +5,7 @@ using VetCare.Application.Interfaces;
 using VetCare.Infrastructure.Identity;
 using VetCare.Application.Exceptions;
 using FluentValidation;
+using Microsoft.Extensions.Configuration;
 
 namespace VetCare.API.Services;
 
@@ -14,20 +15,26 @@ public class AuthService : IAuthService
     private readonly IJwtTokenService _jwtTokenService;
     private readonly IValidator<RegisterRequestDto> _registerValidator;
     private readonly IValidator<LoginRequestDto> _loginValidator;
+    private readonly IEmailSender _emailSender;
+    private readonly IConfiguration _configuration;
 
     public AuthService(
      UserManager<ApplicationUser> userManager,
      IJwtTokenService jwtTokenService,
      IValidator<RegisterRequestDto> registerValidator,
-     IValidator<LoginRequestDto> loginValidator)
+        IValidator<LoginRequestDto> loginValidator,
+        IEmailSender emailSender,
+        IConfiguration configuration)
     {
         _userManager = userManager;
         _jwtTokenService = jwtTokenService;
         _registerValidator = registerValidator;
         _loginValidator = loginValidator;
+        _emailSender = emailSender;
+        _configuration = configuration;
     }
 
-    public async Task<AuthResponseDto> RegisterAsync(
+    public async Task<RegistrationResponseDto> RegisterAsync(
         RegisterRequestDto request)
     {
         var validationResult = await _registerValidator.ValidateAsync(request);
@@ -44,10 +51,10 @@ public class AuthService : IAuthService
             throw new ApplicationValidationException("Passwords do not match.");
         }
 
-        if (request.Role != "PetOwner" && request.Role != "Assistant")
+        if (request.Role != "PetOwner")
         {
             throw new ApplicationValidationException(
-    "Only PetOwner and Assistant roles are allowed during registration.");
+                "Public registration is available for pet owners only.");
         }
 
         var existingUser = await _userManager.FindByEmailAsync(request.Email);
@@ -76,7 +83,7 @@ public class AuthService : IAuthService
                 string.Join("; ", result.Errors.Select(error => error.Description)));
         }
 
-        var roleResult = await _userManager.AddToRoleAsync(user, request.Role);
+        var roleResult = await _userManager.AddToRoleAsync(user, "PetOwner");
 
         if (!roleResult.Succeeded)
         {
@@ -86,7 +93,21 @@ public class AuthService : IAuthService
                 string.Join("; ", roleResult.Errors.Select(error => error.Description)));
         }
 
-        return await CreateAuthResponseAsync(user);
+        try
+        {
+            await SendEmailConfirmationAsync(user);
+        }
+        catch
+        {
+            await _userManager.DeleteAsync(user);
+            throw;
+        }
+
+        return new RegistrationResponseDto
+        {
+            Email = user.Email ?? request.Email,
+            RequiresEmailConfirmation = true
+        };
     }
 
     public async Task<AuthResponseDto> LoginAsync(LoginRequestDto request)
@@ -106,6 +127,12 @@ public class AuthService : IAuthService
             throw new UnauthorizedAccessException("Invalid email or password.");
         }
 
+        if (!user.EmailConfirmed)
+        {
+            throw new UnauthorizedAccessException(
+                "Confirm your email address before signing in.");
+        }
+
         var passwordValid = await _userManager.CheckPasswordAsync(
             user,
             request.Password);
@@ -116,6 +143,75 @@ public class AuthService : IAuthService
         }
 
         return await CreateAuthResponseAsync(user);
+    }
+
+    public async Task<bool> ConfirmEmailAsync(string email, string token)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user is null || !user.IsActive)
+        {
+            return false;
+        }
+
+        var result = await _userManager.ConfirmEmailAsync(user, token);
+        return result.Succeeded;
+    }
+
+    public async Task ResendEmailConfirmationAsync(string email)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user is null || !user.IsActive || user.EmailConfirmed)
+        {
+            return;
+        }
+
+        await SendEmailConfirmationAsync(user);
+    }
+
+    public async Task<bool> CompleteInvitationAsync(
+        CompleteInvitationRequestDto request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Password) ||
+            request.Password != request.ConfirmPassword)
+        {
+            throw new ApplicationValidationException("The passwords do not match.");
+        }
+
+        var user = await _userManager.FindByEmailAsync(request.Email);
+        if (user is null || !user.IsActive || user.EmailConfirmed)
+        {
+            return false;
+        }
+
+        var result = await _userManager.ResetPasswordAsync(
+            user,
+            request.Token,
+            request.Password);
+
+        if (!result.Succeeded)
+        {
+            throw new ApplicationValidationException(
+                string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
+
+        var confirmationToken = await _userManager
+            .GenerateEmailConfirmationTokenAsync(user);
+        var emailResult = await _userManager.ConfirmEmailAsync(user, confirmationToken);
+        return emailResult.Succeeded;
+    }
+
+    private async Task SendEmailConfirmationAsync(ApplicationUser user)
+    {
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+        var baseUrl = _configuration["Frontend:BaseUrl"]?.TrimEnd('/')
+            ?? "http://localhost:5173";
+        var link = $"{baseUrl}/email-megerosites?email={Uri.EscapeDataString(user.Email ?? string.Empty)}&token={Uri.EscapeDataString(token)}";
+
+        await _emailSender.SendAccountLinkAsync(
+            user.Email ?? throw new InvalidOperationException("User email is missing."),
+            "Erősítsd meg a VetCare e-mail-címed",
+            $"Szia {user.FirstName}! A VetCare-fiókod aktiválásához nyisd meg ezt a hivatkozást:",
+            link);
     }
 
     private async Task<AuthResponseDto> CreateAuthResponseAsync(

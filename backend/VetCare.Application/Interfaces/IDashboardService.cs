@@ -7,5 +7,6 @@ public interface IDashboardService
 {
     Task<DashboardResponseDto> GetDashboardAsync(
         string? userId,
-        bool isPetOwner);
+        bool isPetOwner,
+        bool isVeterinarian);
 }

@@ -22,10 +22,12 @@ public class DashboardController : ControllerBase
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var isPetOwner = User.IsInRole("PetOwner");
+        var isVeterinarian = User.IsInRole("Veterinarian");
 
         var dashboard = await _dashboardService.GetDashboardAsync(
             userId,
-            isPetOwner);
+            isPetOwner,
+            isVeterinarian);
 
         return Ok(dashboard);
     }

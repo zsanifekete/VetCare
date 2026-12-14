@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using VetCare.Application.DTOs.Dashboard;
 using VetCare.Application.Interfaces;
 using VetCare.Domain.Enums;
@@ -12,18 +13,22 @@ public class DashboardService : IDashboardService
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IConfiguration _configuration;
 
     public DashboardService(
         ApplicationDbContext context,
-        UserManager<ApplicationUser> userManager)
+        UserManager<ApplicationUser> userManager,
+        IConfiguration configuration)
     {
         _context = context;
         _userManager = userManager;
+        _configuration = configuration;
     }
 
     public async Task<DashboardResponseDto> GetDashboardAsync(
         string? userId,
-        bool isPetOwner)
+        bool isPetOwner,
+        bool isVeterinarian)
     {
         if (isPetOwner && string.IsNullOrWhiteSpace(userId))
         {
@@ -31,9 +36,14 @@ public class DashboardService : IDashboardService
                 "A pet owner must be authenticated to access the dashboard.");
         }
 
-        var today = DateTime.UtcNow.Date;
-        var tomorrow = today.AddDays(1);
         var now = DateTime.UtcNow;
+        var clinicTimeZoneId = _configuration["Clinic:TimeZoneId"] ?? "Europe/Budapest";
+        var clinicTimeZone = TimeZoneInfo.FindSystemTimeZoneById(clinicTimeZoneId);
+        var clinicNow = TimeZoneInfo.ConvertTimeFromUtc(now, clinicTimeZone);
+        var localToday = DateTime.SpecifyKind(clinicNow.Date, DateTimeKind.Unspecified);
+        var localTomorrow = localToday.AddDays(1);
+        var today = TimeZoneInfo.ConvertTimeToUtc(localToday, clinicTimeZone);
+        var tomorrow = TimeZoneInfo.ConvertTimeToUtc(localTomorrow, clinicTimeZone);
 
         var petsQuery = _context.Pets
             .AsNoTracking()
@@ -60,6 +70,21 @@ public class DashboardService : IDashboardService
                     p.OwnerId == userId));
         }
 
+        if (isVeterinarian)
+        {
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                throw new UnauthorizedAccessException(
+                    "A veterinarian must be authenticated to access the dashboard.");
+            }
+
+            appointmentsQuery = appointmentsQuery.Where(a =>
+                a.VeterinarianId == userId);
+
+            examinationsQuery = examinationsQuery.Where(e =>
+                e.VeterinarianId == userId);
+        }
+
         var activePets = await petsQuery.CountAsync();
 
         var activeOwners = 0;
@@ -74,7 +99,8 @@ public class DashboardService : IDashboardService
         var todayAppointments = await appointmentsQuery
             .CountAsync(a =>
                 a.StartAt >= today &&
-                a.StartAt < tomorrow);
+                a.StartAt < tomorrow &&
+                a.Status != AppointmentStatus.Cancelled);
 
         var upcomingAppointments = await appointmentsQuery
             .CountAsync(a =>

@@ -1,0 +1,32 @@
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using VetCare.Application.Interfaces;
+
+namespace VetCare.API.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class DashboardController : ControllerBase
+{
+    private readonly IDashboardService _dashboardService;
+
+    public DashboardController(IDashboardService dashboardService)
+    {
+        _dashboardService = dashboardService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetDashboard()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var isPetOwner = User.IsInRole("PetOwner");
+
+        var dashboard = await _dashboardService.GetDashboardAsync(
+            userId,
+            isPetOwner);
+
+        return Ok(dashboard);
+    }
+}

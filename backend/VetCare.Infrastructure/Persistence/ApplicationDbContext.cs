@@ -11,8 +11,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {
     public DbSet<Pet> Pets => Set<Pet>();
 
-    public ApplicationDbContext(
-        DbContextOptions<ApplicationDbContext> options)
+    public DbSet<Examination> Examinations => Set<Examination>();
+
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
     }
@@ -22,5 +23,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfiguration(new PetConfiguration());
+        modelBuilder.ApplyConfiguration(new ExaminationConfiguration());
     }
 }

@@ -26,6 +26,15 @@ public class OwnersController : ControllerBase
         return Ok(owners);
     }
 
+    [HttpPost("invitations")]
+    [Authorize(Roles = "Admin,Assistant")]
+    public async Task<ActionResult<OwnerResponseDto>> InviteOwner(
+        [FromBody] InviteOwnerRequestDto request)
+    {
+        var owner = await _ownerService.InviteOwnerAsync(request);
+        return Accepted(owner);
+    }
+
     [HttpGet("{id}")]
     [Authorize(Roles = "Admin,Assistant,Veterinarian")]
     public async Task<ActionResult<OwnerResponseDto>> GetOwnerById(string id)
@@ -111,5 +120,13 @@ public class OwnersController : ControllerBase
         }
 
         return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> DeleteDeactivatedOwner(string id)
+    {
+        var deleted = await _ownerService.DeleteDeactivatedOwnerAsync(id);
+        return deleted ? NoContent() : NotFound();
     }
 }

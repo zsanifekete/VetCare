@@ -6,6 +6,8 @@ public interface IOwnerService
 {
     Task<IReadOnlyList<OwnerListItemDto>> GetOwnersAsync();
 
+    Task<OwnerResponseDto> InviteOwnerAsync(InviteOwnerRequestDto request);
+
     Task<OwnerResponseDto?> GetOwnerByIdAsync(string id);
 
     Task<OwnerResponseDto?> GetMyProfileAsync(string ownerId);
@@ -15,4 +17,6 @@ public interface IOwnerService
         UpdateOwnerRequestDto request);
 
     Task<bool> DeactivateOwnerAsync(string id);
+
+    Task<bool> DeleteDeactivatedOwnerAsync(string id);
 }

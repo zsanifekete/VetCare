@@ -14,5 +14,7 @@ public class OwnerListItemDto
 
     public bool IsActive { get; set; }
 
+    public bool EmailConfirmed { get; set; }
+
     public int PetCount { get; set; }
 }

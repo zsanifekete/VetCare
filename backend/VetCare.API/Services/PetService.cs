@@ -83,11 +83,12 @@ public class PetService : IPetService
     }
 
     public async Task<IReadOnlyList<PetResponseDto>> GetPetsAsync(
-        string? ownerId)
+        string? ownerId,
+        bool includeInactive = false)
     {
         var query = _context.Pets
             .AsNoTracking()
-            .Where(p => p.IsActive);
+            .Where(p => includeInactive || p.IsActive);
 
         if (ownerId is not null)
         {
@@ -101,11 +102,12 @@ public class PetService : IPetService
 
     public async Task<PetResponseDto?> GetPetByIdAsync(
         Guid id,
-        string? ownerId)
+        string? ownerId,
+        bool includeInactive = false)
     {
         var query = _context.Pets
             .AsNoTracking()
-            .Where(p => p.Id == id && p.IsActive);
+            .Where(p => p.Id == id && (includeInactive || p.IsActive));
 
         if (ownerId is not null)
         {
@@ -119,7 +121,8 @@ public class PetService : IPetService
     public async Task<PetResponseDto?> UpdatePetAsync(
         Guid id,
         UpdatePetRequestDto request,
-        string? ownerId)
+        string? ownerId,
+        bool includeInactive = false)
     {
         var validationResult =
             await _updateValidator.ValidateAsync(request);
@@ -131,7 +134,7 @@ public class PetService : IPetService
         }
 
         var query = _context.Pets
-            .Where(p => p.Id == id && p.IsActive);
+            .Where(p => p.Id == id && (includeInactive || p.IsActive));
 
         if (ownerId is not null)
         {
@@ -167,7 +170,7 @@ public class PetService : IPetService
 
         await _context.SaveChangesAsync();
 
-        return await GetPetByIdAsync(pet.Id, null);
+        return await GetPetByIdAsync(pet.Id, null, includeInactive);
     }
 
     public async Task<bool> DeactivatePetAsync(
@@ -192,6 +195,23 @@ public class PetService : IPetService
         pet.IsActive = false;
         pet.UpdatedAt = DateTime.UtcNow;
 
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> ReactivatePetAsync(Guid id)
+    {
+        var pet = await _context.Pets
+            .FirstOrDefaultAsync(p => p.Id == id && !p.IsActive);
+
+        if (pet is null)
+        {
+            return false;
+        }
+
+        pet.IsActive = true;
+        pet.UpdatedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
 
         return true;

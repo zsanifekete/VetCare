@@ -44,6 +44,11 @@ export function OwnersPage() {
     onSuccess: async () => { await client.invalidateQueries({ queryKey: ['owners'] }); setActionOwner(null); setMessage('A gazdi felhasználói fiókja véglegesen törölve.'); },
     onError: (error) => setMessage(errorMessage(error)),
   });
+  const reactivateOwner = useMutation({
+    mutationFn: apiService.reactivateOwner,
+    onSuccess: async () => { await client.invalidateQueries({ queryKey: ['owners'] }); setMessage('A gazdi fiókja újraaktiválva.'); },
+    onError: (error) => setMessage(errorMessage(error)),
+  });
 
   return <>
     <PageHeading eyebrow="KAPCSOLATOK" title="Gazdik" description="A rendelőhöz tartozó gazdik és kisállataik kezelése." action="Gazdi meghívása" onAction={() => setInviteOpen(true)} />
@@ -51,7 +56,7 @@ export function OwnersPage() {
       <div className="table-toolbar"><div><strong>{query.data?.length ?? 0} gazdi</strong><span> · ügyfél-nyilvántartás</span></div><TextField size="small" placeholder="Keresés név vagy e-mail alapján" value={search} onChange={(event) => setSearch(event.target.value)} InputProps={{ startAdornment: <SearchRoundedIcon className="search-icon" /> }} /></div>
       {query.isPending ? <Loading /> : query.isError ? <ErrorState error={query.error} onRetry={() => query.refetch()} /> : !visible?.length ? <EmptyState title={search ? 'Nincs találat' : 'Még nincs gazdi a nyilvántartásban'} description={search ? 'Módosítsd a keresést, és próbáld újra.' : 'Hívj meg egy gazdit. A meghívóban biztonságos hivatkozást küldünk a fiók aktiválásához.'} /> :
         <div className="table-scroll"><table className="data-table"><thead><tr><th>GAZDI</th><th>E-MAIL</th><th>TELEFON</th><th>KISÁLLATOK</th><th>FIÓK ÁLLAPOTA</th><th /></tr></thead><tbody>
-          {visible.map((owner, index) => <tr key={owner.id}><td><div className="pet-cell"><Avatar className={`owner-avatar owner-${index % 4}`}>{owner.firstName[0]}{owner.lastName[0]}</Avatar><div><strong>{owner.firstName} {owner.lastName}</strong><span>Ügyfélfiók</span></div></div></td><td>{owner.email}</td><td>{owner.phoneNumber || '—'}</td><td><span className="count-pill">🐾 {owner.petCount ?? 0}</span></td><td><span className={`active-pill ${owner.isActive && owner.emailConfirmed ? '' : 'inactive'}`}><i />{!owner.isActive ? 'Deaktiválva' : owner.emailConfirmed ? 'Aktív' : 'Meghívó elküldve'}</span></td><td><Button size="small" className="row-link" onClick={() => setSelected(owner)}>Részletek</Button>{isAdmin && owner.isActive && <Button size="small" color="error" onClick={() => setActionOwner(owner)}>Deaktiválás</Button>}{isAdmin && !owner.isActive && <Button size="small" color="error" onClick={() => setActionOwner(owner)}>Végleges törlés</Button>}</td></tr>)}
+          {visible.map((owner, index) => <tr key={owner.id}><td><div className="pet-cell"><Avatar className={`owner-avatar owner-${index % 4}`}>{owner.firstName[0]}{owner.lastName[0]}</Avatar><div><strong>{owner.firstName} {owner.lastName}</strong><span>Ügyfélfiók</span></div></div></td><td>{owner.email}</td><td>{owner.phoneNumber || '—'}</td><td><span className="count-pill">🐾 {owner.petCount ?? 0}</span></td><td><span className={`active-pill ${owner.isActive && owner.emailConfirmed ? '' : 'inactive'}`}><i />{!owner.isActive ? 'Deaktiválva' : owner.emailConfirmed ? 'Aktív' : 'Meghívó elküldve'}</span></td><td><Button size="small" className="row-link" onClick={() => setSelected(owner)}>Részletek</Button>{isAdmin && owner.isActive && <Button size="small" color="error" onClick={() => setActionOwner(owner)}>Deaktiválás</Button>}{isAdmin && !owner.isActive && <><Button size="small" onClick={() => reactivateOwner.mutate(owner.id)} disabled={reactivateOwner.isPending}>Újraaktiválás</Button><Button size="small" color="error" onClick={() => setActionOwner(owner)}>Végleges törlés</Button></>}</td></tr>)}
         </tbody></table></div>}
     </CardContent></Card>
 

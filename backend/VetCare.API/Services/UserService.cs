@@ -69,6 +69,16 @@ public class UserService : IUserService
         };
     }
 
+    private async Task UpdateSecurityStampAsync(ApplicationUser user)
+    {
+        var result = await _userManager.UpdateSecurityStampAsync(user);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
+    }
+
     public async Task<IReadOnlyList<StaffDirectoryItemDto>> GetVeterinariansAsync()
     {
         var users = await _userManager.GetUsersInRoleAsync("Veterinarian");
@@ -165,18 +175,10 @@ public class UserService : IUserService
         }
 
         var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-        var baseUrl = _configuration["Frontend:BaseUrl"]?.TrimEnd('/')
-            ?? "http://localhost:5173";
-        var actionUrl = $"{baseUrl}/fiok-aktivalas?email={Uri.EscapeDataString(email)}&token={Uri.EscapeDataString(token)}";
-
         string? invitationUrl;
         try
         {
-            invitationUrl = await _emailSender.SendAccountLinkAsync(
-                email,
-                "VetCare dolgozói meghívó",
-                $"Szia {user.FirstName}! Az adminisztrátor VetCare-fiókot hozott létre neked. A meghívó elfogadásával állítsd be a jelszavad:",
-                actionUrl);
+            invitationUrl = await SendStaffInvitationAsync(user, email, token);
         }
         catch
         {
@@ -201,6 +203,44 @@ public class UserService : IUserService
         };
     }
 
+    private Task<string?> SendStaffInvitationAsync(
+        ApplicationUser user,
+        string email,
+        string token)
+    {
+        var actionUrl = GetInvitationUrl(email, token);
+
+        return _emailSender.SendAccountLinkAsync(
+            email,
+            "VetCare dolgozói meghívó",
+            $"Szia {user.FirstName}! Az adminisztrátor VetCare-fiókot hozott létre neked. A meghívó elfogadásával állítsd be a jelszavad:",
+            actionUrl);
+    }
+
+    private string GetInvitationUrl(
+        string email,
+        string token)
+    {
+        var baseUrl = _configuration["Frontend:BaseUrl"]?.TrimEnd('/')
+            ?? "http://localhost:5173";
+        return $"{baseUrl}/fiok-aktivalas?email={Uri.EscapeDataString(email)}&token={Uri.EscapeDataString(token)}";
+    }
+
+    private async Task<UserProfileDto> MapToProfileAsync(ApplicationUser user)
+    {
+        return new UserProfileDto
+        {
+            Id = user.Id,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Email = user.Email ?? string.Empty,
+            Roles = await _userManager.GetRolesAsync(user),
+            IsActive = user.IsActive,
+            EmailConfirmed = user.EmailConfirmed,
+            CreatedAt = user.CreatedAt
+        };
+    }
+
     public async Task<bool> DeactivateStaffAsync(string userId)
     {
         var user = await _userManager.FindByIdAsync(userId);
@@ -210,11 +250,13 @@ public class UserService : IUserService
         }
 
         var roles = await _userManager.GetRolesAsync(user);
-        if (!roles.Any(role => role is "Assistant" or "Veterinarian"))
+        if (roles.Contains("Admin") ||
+            !roles.Any(role => role is "Assistant" or "Veterinarian"))
         {
             return false;
         }
 
+        await UpdateSecurityStampAsync(user);
         user.IsActive = false;
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
@@ -240,7 +282,8 @@ public class UserService : IUserService
         }
 
         var roles = await _userManager.GetRolesAsync(user);
-        if (!roles.Any(role => role is "Assistant" or "Veterinarian"))
+        if (roles.Contains("Admin") ||
+            !roles.Any(role => role is "Assistant" or "Veterinarian"))
         {
             return false;
         }
@@ -268,6 +311,125 @@ public class UserService : IUserService
         }
 
         return true;
+    }
+
+    public async Task<bool> ReactivateStaffAsync(string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null || user.IsActive)
+        {
+            return false;
+        }
+
+        var roles = await _userManager.GetRolesAsync(user);
+        if (roles.Contains("Admin") ||
+            !roles.Any(role => role is "Assistant" or "Veterinarian"))
+        {
+            return false;
+        }
+
+        await UpdateSecurityStampAsync(user);
+        user.IsActive = true;
+        var result = await _userManager.UpdateAsync(user);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
+
+        return true;
+    }
+
+    public async Task<bool> UpdateStaffRoleAsync(string userId, string role)
+    {
+        if (role is not ("Assistant" or "Veterinarian"))
+        {
+            throw new ApplicationValidationException(
+                "Only Assistant and Veterinarian roles can be assigned to staff accounts.");
+        }
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+        {
+            return false;
+        }
+
+        var currentRoles = await _userManager.GetRolesAsync(user);
+        if (currentRoles.Contains("Admin"))
+        {
+            return false;
+        }
+        if (currentRoles.Any(currentRole =>
+            currentRole is not ("Assistant" or "Veterinarian")))
+        {
+            return false;
+        }
+
+        var staffRoles = currentRoles
+            .Where(currentRole => currentRole is "Assistant" or "Veterinarian")
+            .ToArray();
+        if (staffRoles.Length == 0)
+        {
+            return false;
+        }
+
+        if (staffRoles.Length == 1 && staffRoles[0] == role)
+        {
+            return true;
+        }
+
+        var removeResult = await _userManager.RemoveFromRolesAsync(user, staffRoles);
+        if (!removeResult.Succeeded)
+        {
+            throw new InvalidOperationException(
+                string.Join(" ", removeResult.Errors.Select(error => error.Description)));
+        }
+
+        var addResult = await _userManager.AddToRoleAsync(user, role);
+        if (!addResult.Succeeded)
+        {
+            var rollback = await _userManager.AddToRolesAsync(user, staffRoles);
+            if (!rollback.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    "The role update failed and the previous roles could not be restored: " +
+                    string.Join(" ", rollback.Errors.Select(error => error.Description)));
+            }
+
+            throw new InvalidOperationException(
+                string.Join(" ", addResult.Errors.Select(error => error.Description)));
+        }
+
+        await UpdateSecurityStampAsync(user);
+        return true;
+    }
+
+    public async Task<StaffInvitationResponseDto?> ResendStaffInvitationAsync(
+        string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null || !user.IsActive || user.EmailConfirmed)
+        {
+            return null;
+        }
+
+        var roles = await _userManager.GetRolesAsync(user);
+        if (roles.Contains("Admin") ||
+            !roles.Any(role => role is "Assistant" or "Veterinarian"))
+        {
+            return null;
+        }
+
+        var email = user.Email
+            ?? throw new InvalidOperationException("The staff account has no email address.");
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var invitationUrl = await SendStaffInvitationAsync(user, email, token);
+
+        return new StaffInvitationResponseDto
+        {
+            Staff = await MapToProfileAsync(user),
+            InvitationUrl = invitationUrl
+        };
     }
 
     private sealed class NoopEmailSender : IEmailSender

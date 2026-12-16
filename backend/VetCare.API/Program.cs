@@ -23,6 +23,12 @@ builder.Services
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("NonAdmin", policy =>
+        policy.RequireAssertion(context =>
+            !context.User.IsInRole("Admin")));
+});
 
 
 builder.Services.AddSwaggerGen(options =>
@@ -77,6 +83,8 @@ builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddScoped<ISpeciesService, SpeciesService>();
 builder.Services.AddScoped<IBreedService, BreedService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IServiceOfferingService, ServiceOfferingService>();
+builder.Services.AddScoped<IAdminDataService, AdminDataService>();
 
 var app = builder.Build();
 

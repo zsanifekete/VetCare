@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VetCare.Application.DTOs.Species;
 using VetCare.Application.Interfaces;
+using System.Security.Claims;
 
 namespace VetCare.API.Controllers;
 
@@ -11,17 +12,27 @@ namespace VetCare.API.Controllers;
 public class SpeciesController : ControllerBase
 {
     private readonly ISpeciesService _speciesService;
+    private readonly IAdminDataService _adminDataService;
 
-    public SpeciesController(ISpeciesService speciesService)
+    public SpeciesController(
+        ISpeciesService speciesService,
+        IAdminDataService adminDataService)
     {
         _speciesService = speciesService;
+        _adminDataService = adminDataService;
     }
 
     [HttpGet]
     [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
-    public async Task<ActionResult<IReadOnlyList<SpeciesResponseDto>>> GetSpecies()
+    public async Task<ActionResult<IReadOnlyList<SpeciesResponseDto>>> GetSpecies(
+        [FromQuery] bool includeInactive = false)
     {
-        var species = await _speciesService.GetSpeciesAsync();
+        if (includeInactive && !User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
+
+        var species = await _speciesService.GetSpeciesAsync(includeInactive);
         Response.Headers.CacheControl = "private, max-age=300";
 
         return Ok(species);
@@ -47,6 +58,7 @@ public class SpeciesController : ControllerBase
         CreateSpeciesRequestDto request)
     {
         var species = await _speciesService.CreateSpeciesAsync(request);
+        await RecordAuditAsync("Species", species.Id.ToString(), "created");
 
         return CreatedAtAction(
             nameof(GetSpeciesById),
@@ -65,6 +77,37 @@ public class SpeciesController : ControllerBase
             return NotFound();
         }
 
+        await RecordAuditAsync("Species", id.ToString(), "deactivated");
         return NoContent();
+    }
+
+    [HttpPatch("{id:guid}/reactivate")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> ReactivateSpecies(Guid id)
+    {
+        var reactivated = await _speciesService.ReactivateSpeciesAsync(id);
+        if (!reactivated)
+        {
+            return NotFound();
+        }
+
+        await RecordAuditAsync("Species", id.ToString(), "reactivated");
+        return NoContent();
+    }
+
+    private Task RecordAuditAsync(string entityType, string entityId, string action)
+    {
+        var actorId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? throw new UnauthorizedAccessException();
+        var actorName = string.Join(
+            " ",
+            User.FindFirstValue(ClaimTypes.GivenName),
+            User.FindFirstValue(ClaimTypes.Surname)).Trim();
+        return _adminDataService.RecordAuditAsync(
+            actorId,
+            actorName,
+            action,
+            entityType,
+            entityId);
     }
 }

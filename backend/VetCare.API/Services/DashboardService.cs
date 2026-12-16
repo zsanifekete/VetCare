@@ -25,6 +25,66 @@ public class DashboardService : IDashboardService
         _configuration = configuration;
     }
 
+    public async Task<AdminDashboardResponseDto> GetAdminDashboardAsync()
+    {
+        var (now, today, tomorrow) = await GetClinicDateRangeAsync();
+        var activeOwners = (await _userManager.GetUsersInRoleAsync("PetOwner"))
+            .Count(user => user.IsActive);
+        var activePets = await _context.Pets
+            .AsNoTracking()
+            .CountAsync(pet => pet.IsActive);
+
+        var appointments = _context.Appointments.AsNoTracking();
+        var todayAppointments = await appointments.CountAsync(appointment =>
+            appointment.StartAt >= today &&
+            appointment.StartAt < tomorrow &&
+            appointment.Status != AppointmentStatus.Cancelled);
+        var upcomingQuery = appointments.Where(appointment =>
+            appointment.StartAt >= now &&
+            (appointment.Status == AppointmentStatus.Scheduled ||
+             appointment.Status == AppointmentStatus.Confirmed));
+        var upcomingAppointments = await upcomingQuery.CountAsync();
+        var upcomingAppointmentsList = await upcomingQuery
+            .OrderBy(appointment => appointment.StartAt)
+            .Take(5)
+            .Select(appointment => new UpcomingAppointmentDto
+            {
+                Id = appointment.Id,
+                PetId = appointment.PetId,
+                PetName = _context.Pets
+                    .Where(pet => pet.Id == appointment.PetId)
+                    .Select(pet => pet.Name)
+                    .FirstOrDefault() ?? string.Empty,
+                OwnerName = _context.Pets
+                    .Where(pet => pet.Id == appointment.PetId)
+                    .Join(
+                        _context.Users,
+                        pet => pet.OwnerId,
+                        user => user.Id,
+                        (pet, user) => user.FirstName + " " + user.LastName)
+                    .FirstOrDefault() ?? string.Empty,
+                VeterinarianName = _context.Users
+                    .Where(user => user.Id == appointment.VeterinarianId)
+                    .Select(user => user.FirstName + " " + user.LastName)
+                    .FirstOrDefault() ?? string.Empty,
+                StartAt = appointment.StartAt,
+                EndAt = appointment.EndAt,
+                AppointmentType = appointment.AppointmentType,
+                Status = appointment.Status,
+                Reason = appointment.Reason
+            })
+            .ToListAsync();
+
+        return new AdminDashboardResponseDto
+        {
+            ActiveOwners = activeOwners,
+            ActivePets = activePets,
+            TodayAppointments = todayAppointments,
+            UpcomingAppointments = upcomingAppointments,
+            UpcomingAppointmentsList = upcomingAppointmentsList
+        };
+    }
+
     public async Task<DashboardResponseDto> GetDashboardAsync(
         string? userId,
         bool isPetOwner,
@@ -36,15 +96,7 @@ public class DashboardService : IDashboardService
                 "A pet owner must be authenticated to access the dashboard.");
         }
 
-        var now = DateTime.UtcNow;
-        var clinicTimeZoneId = _configuration["Clinic:TimeZoneId"] ?? "Europe/Budapest";
-        var clinicTimeZone = TimeZoneInfo.FindSystemTimeZoneById(clinicTimeZoneId);
-        var clinicNow = TimeZoneInfo.ConvertTimeFromUtc(now, clinicTimeZone);
-        var localToday = DateTime.SpecifyKind(clinicNow.Date, DateTimeKind.Unspecified);
-        var localTomorrow = localToday.AddDays(1);
-        var today = TimeZoneInfo.ConvertTimeToUtc(localToday, clinicTimeZone);
-        var tomorrow = TimeZoneInfo.ConvertTimeToUtc(localTomorrow, clinicTimeZone);
-
+        var (now, today, tomorrow) = await GetClinicDateRangeAsync();
         var petsQuery = _context.Pets
             .AsNoTracking()
             .Where(p => p.IsActive);
@@ -177,5 +229,24 @@ public class DashboardService : IDashboardService
             UpcomingAppointmentsList = upcomingAppointmentsList,
             RecentExaminations = recentExaminations
         };
+    }
+
+    private async Task<(DateTime Now, DateTime Today, DateTime Tomorrow)> GetClinicDateRangeAsync()
+    {
+        var now = DateTime.UtcNow;
+        var clinicTimeZoneId = await _context.ClinicSettings
+            .AsNoTracking()
+            .Where(settings => settings.Id == 1)
+            .Select(settings => settings.TimeZoneId)
+            .FirstOrDefaultAsync()
+            ?? _configuration["Clinic:TimeZoneId"]
+            ?? "Europe/Budapest";
+        var clinicTimeZone = TimeZoneInfo.FindSystemTimeZoneById(clinicTimeZoneId);
+        var clinicNow = TimeZoneInfo.ConvertTimeFromUtc(now, clinicTimeZone);
+        var localToday = DateTime.SpecifyKind(clinicNow.Date, DateTimeKind.Unspecified);
+        var localTomorrow = localToday.AddDays(1);
+        var today = TimeZoneInfo.ConvertTimeToUtc(localToday, clinicTimeZone);
+        var tomorrow = TimeZoneInfo.ConvertTimeToUtc(localTomorrow, clinicTimeZone);
+        return (now, today, tomorrow);
     }
 }

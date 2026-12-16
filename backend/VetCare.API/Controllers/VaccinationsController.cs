@@ -10,6 +10,7 @@ namespace VetCare.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
+[Authorize(Policy = "NonAdmin")]
 public class VaccinationsController : ControllerBase
 {
     private readonly IVaccinationService _vaccinationService;
@@ -44,7 +45,7 @@ public class VaccinationsController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<ActionResult<IReadOnlyList<VaccinationResponseDto>>>
         GetAll([FromQuery] Guid? petId)
     {
@@ -60,7 +61,7 @@ public class VaccinationsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<ActionResult<VaccinationResponseDto>> GetById(
         Guid id)
     {

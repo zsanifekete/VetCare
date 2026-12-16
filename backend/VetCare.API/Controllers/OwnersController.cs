@@ -11,10 +11,14 @@ namespace VetCare.API.Controllers;
 public class OwnersController : ControllerBase
 {
     private readonly IOwnerService _ownerService;
+    private readonly IAdminDataService _adminDataService;
 
-    public OwnersController(IOwnerService ownerService)
+    public OwnersController(
+        IOwnerService ownerService,
+        IAdminDataService adminDataService)
     {
         _ownerService = ownerService;
+        _adminDataService = adminDataService;
     }
 
     [HttpGet]
@@ -32,6 +36,11 @@ public class OwnersController : ControllerBase
         [FromBody] InviteOwnerRequestDto request)
     {
         var owner = await _ownerService.InviteOwnerAsync(request);
+        if (User.IsInRole("Admin"))
+        {
+            await RecordAuditAsync("Owner", owner.Id, "invited");
+        }
+
         return Accepted(owner);
     }
 
@@ -105,6 +114,11 @@ public class OwnersController : ControllerBase
             return NotFound();
         }
 
+        if (User.IsInRole("Admin"))
+        {
+            await RecordAuditAsync("Owner", id, "updated");
+        }
+
         return Ok(owner);
     }
 
@@ -112,6 +126,11 @@ public class OwnersController : ControllerBase
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeactivateOwner(string id)
     {
+        if (id == User.FindFirstValue(ClaimTypes.NameIdentifier))
+        {
+            return Conflict("A saját fiókodat nem deaktiválhatod.");
+        }
+
         var deactivated = await _ownerService.DeactivateOwnerAsync(id);
 
         if (!deactivated)
@@ -119,6 +138,21 @@ public class OwnersController : ControllerBase
             return NotFound();
         }
 
+        await RecordAuditAsync("Owner", id, "deactivated");
+        return NoContent();
+    }
+
+    [HttpPatch("{id}/reactivate")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> ReactivateOwner(string id)
+    {
+        var reactivated = await _ownerService.ReactivateOwnerAsync(id);
+        if (!reactivated)
+        {
+            return NotFound();
+        }
+
+        await RecordAuditAsync("Owner", id, "reactivated");
         return NoContent();
     }
 
@@ -126,7 +160,34 @@ public class OwnersController : ControllerBase
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteDeactivatedOwner(string id)
     {
+        if (id == User.FindFirstValue(ClaimTypes.NameIdentifier))
+        {
+            return Conflict("A saját fiókodat nem törölheted.");
+        }
+
         var deleted = await _ownerService.DeleteDeactivatedOwnerAsync(id);
-        return deleted ? NoContent() : NotFound();
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        await RecordAuditAsync("Owner", id, "deleted");
+        return NoContent();
+    }
+
+    private Task RecordAuditAsync(string entityType, string entityId, string action)
+    {
+        var actorId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? throw new UnauthorizedAccessException();
+        var actorName = string.Join(
+            " ",
+            User.FindFirstValue(ClaimTypes.GivenName),
+            User.FindFirstValue(ClaimTypes.Surname)).Trim();
+        return _adminDataService.RecordAuditAsync(
+            actorId,
+            actorName,
+            action,
+            entityType,
+            entityId);
     }
 }

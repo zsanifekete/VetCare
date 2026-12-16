@@ -6,7 +6,8 @@ namespace VetCare.Application.Interfaces;
 public interface IBreedService
 {
     Task<IReadOnlyList<BreedResponseDto>> GetBreedsAsync(
-        Guid? speciesId);
+        Guid? speciesId,
+        bool includeInactive = false);
 
     Task<BreedResponseDto?> GetBreedByIdAsync(Guid id);
 
@@ -14,4 +15,6 @@ public interface IBreedService
         CreateBreedRequestDto request);
 
     Task<bool> DeactivateBreedAsync(Guid id);
+
+    Task<bool> ReactivateBreedAsync(Guid id);
 }

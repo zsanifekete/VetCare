@@ -147,6 +147,42 @@ public class OwnerManagementTests
         Assert.Equal(HttpStatusCode.NotFound, secondResponse.StatusCode);
     }
 
+    [Fact]
+    public async Task ReactivateOwner_AsAdmin_ShouldRestoreAccountAccess()
+    {
+        using var factory = new VetCareWebApplicationFactory();
+        using var client = factory.CreateClient();
+        var adminAuth = await LoginAsAdminAsync(client);
+        OwnerTestHelper.SetBearerToken(client, adminAuth.Token);
+        var inviteResponse = await client.PostAsJsonAsync(
+            "/api/Owners/invitations",
+            new InviteOwnerRequestDto
+            {
+                FirstName = "Jane",
+                LastName = "Doe",
+                Email = "reactivate@example.com"
+            });
+        Assert.Equal(HttpStatusCode.Accepted, inviteResponse.StatusCode);
+        var owner = await inviteResponse.Content.ReadFromJsonAsync<OwnerResponseDto>();
+        Assert.NotNull(owner);
+
+        var deactivateResponse = await client.PatchAsync(
+            $"/api/Owners/{owner.Id}/deactivate",
+            null);
+        var reactivateResponse = await client.PatchAsync(
+            $"/api/Owners/{owner.Id}/reactivate",
+            null);
+
+        Assert.Equal(HttpStatusCode.NoContent, deactivateResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, reactivateResponse.StatusCode);
+
+        var ownerResponse = await client.GetAsync($"/api/Owners/{owner.Id}");
+        Assert.Equal(HttpStatusCode.OK, ownerResponse.StatusCode);
+        var ownerDetails = await ownerResponse.Content.ReadFromJsonAsync<OwnerResponseDto>();
+        Assert.NotNull(ownerDetails);
+        Assert.True(ownerDetails.IsActive);
+    }
+
     private static async Task<AuthResponseDto> LoginAsAdminAsync(
         HttpClient client)
     {

@@ -13,20 +13,24 @@ namespace VetCare.API.Controllers;
 public class PetsController : ControllerBase
 {
     private readonly IPetService _petService;
+    private readonly IAdminDataService _adminDataService;
 
-    public PetsController(IPetService petService)
+    public PetsController(
+        IPetService petService,
+        IAdminDataService adminDataService)
     {
         _petService = petService;
+        _adminDataService = adminDataService;
     }
 
     [HttpPost]
-    [Authorize(Roles = "PetOwner,Assistant")]
+    [Authorize(Roles = "Admin,PetOwner,Assistant")]
     public async Task<IActionResult> CreatePet(
         CreatePetRequestDto request)
     {
         string ownerId;
 
-        if (User.IsInRole("PetOwner"))
+        if (!User.IsInRole("Admin") && User.IsInRole("PetOwner"))
         {
             ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier)
                 ?? throw new UnauthorizedAccessException();
@@ -35,10 +39,14 @@ public class PetsController : ControllerBase
         {
             ownerId = request.OwnerId
                 ?? throw new ApplicationValidationException(
-                    "Owner ID is required for assistant users.");
+                    "Owner ID is required for staff users.");
         }
 
         var pet = await _petService.CreatePetAsync(request, ownerId);
+        if (User.IsInRole("Admin"))
+        {
+            await RecordAuditAsync("Pet", pet.Id.ToString(), "created");
+        }
 
         return CreatedAtAction(
             nameof(GetPetById),
@@ -48,11 +56,16 @@ public class PetsController : ControllerBase
 
     [HttpGet]
     [Authorize(Roles = "Admin,PetOwner,Assistant,Veterinarian")]
-    public async Task<IActionResult> GetPets()
+    public async Task<IActionResult> GetPets([FromQuery] bool includeInactive = false)
     {
+        if (includeInactive && !User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
+
         string? ownerId = null;
 
-        if (User.IsInRole("PetOwner"))
+        if (!User.IsInRole("Admin") && User.IsInRole("PetOwner"))
         {
             ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -62,7 +75,9 @@ public class PetsController : ControllerBase
             }
         }
 
-        var pets = await _petService.GetPetsAsync(ownerId);
+        var pets = await _petService.GetPetsAsync(
+            ownerId,
+            includeInactive && User.IsInRole("Admin"));
 
         return Ok(pets);
     }
@@ -73,7 +88,7 @@ public class PetsController : ControllerBase
     {
         string? ownerId = null;
 
-        if (User.IsInRole("PetOwner"))
+        if (!User.IsInRole("Admin") && User.IsInRole("PetOwner"))
         {
             ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -83,7 +98,10 @@ public class PetsController : ControllerBase
             }
         }
 
-        var pet = await _petService.GetPetByIdAsync(id, ownerId);
+        var pet = await _petService.GetPetByIdAsync(
+            id,
+            ownerId,
+            User.IsInRole("Admin"));
 
         if (pet is null)
         {
@@ -94,14 +112,14 @@ public class PetsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "PetOwner,Assistant")]
+    [Authorize(Roles = "Admin,PetOwner,Assistant")]
     public async Task<IActionResult> UpdatePet(
         Guid id,
         UpdatePetRequestDto request)
     {
         string? ownerId = null;
 
-        if (User.IsInRole("PetOwner"))
+        if (!User.IsInRole("Admin") && User.IsInRole("PetOwner"))
         {
             ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -114,23 +132,29 @@ public class PetsController : ControllerBase
         var pet = await _petService.UpdatePetAsync(
             id,
             request,
-            ownerId);
+            ownerId,
+            User.IsInRole("Admin"));
 
         if (pet is null)
         {
             return NotFound();
         }
 
+        if (User.IsInRole("Admin"))
+        {
+            await RecordAuditAsync("Pet", id.ToString(), "updated");
+        }
+
         return Ok(pet);
     }
 
     [HttpDelete("{id:guid}")]
-    [Authorize(Roles = "PetOwner,Assistant")]
+    [Authorize(Roles = "Admin,PetOwner,Assistant")]
     public async Task<IActionResult> DeactivatePet(Guid id)
     {
         string? ownerId = null;
 
-        if (User.IsInRole("PetOwner"))
+        if (!User.IsInRole("Admin") && User.IsInRole("PetOwner"))
         {
             ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -147,6 +171,41 @@ public class PetsController : ControllerBase
             return NotFound();
         }
 
+        if (User.IsInRole("Admin"))
+        {
+            await RecordAuditAsync("Pet", id.ToString(), "deactivated");
+        }
+
         return NoContent();
+    }
+
+    [HttpPatch("{id:guid}/reactivate")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> ReactivatePet(Guid id)
+    {
+        var reactivated = await _petService.ReactivatePetAsync(id);
+        if (!reactivated)
+        {
+            return NotFound();
+        }
+
+        await RecordAuditAsync("Pet", id.ToString(), "reactivated");
+        return NoContent();
+    }
+
+    private Task RecordAuditAsync(string entityType, string entityId, string action)
+    {
+        var actorId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? throw new UnauthorizedAccessException();
+        var actorName = string.Join(
+            " ",
+            User.FindFirstValue(ClaimTypes.GivenName),
+            User.FindFirstValue(ClaimTypes.Surname)).Trim();
+        return _adminDataService.RecordAuditAsync(
+            actorId,
+            actorName,
+            action,
+            entityType,
+            entityId);
     }
 }

@@ -184,7 +184,12 @@
 .clinic-subpage-hero p{font-size:14px}.clinic-subpage-hero h1{font-size:clamp(42px,4.2vw,55px)}
 @media(max-width:900px){.clinic-service-detail{flex-basis:calc((100% - 12px)/2)}}
 @media(max-width:760px){.clinic-home-contact-preview{margin-top:22px;padding:21px 18px}.clinic-home-contact-grid{grid-template-columns:1fr;gap:9px}.clinic-home-contact-grid article{padding:14px}.clinic-home-contact-heading h2{font-size:19px}.clinic-service-detail-grid{gap:10px}.clinic-service-detail{flex:0 0 min(86%,390px);min-width:0;padding:20px}.clinic-subpage-heading h2{font-size:23px}.clinic-subpage-hero p{font-size:13px}}
-.clinic-service-grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-color:#b9cbbd #eef2ed;scrollbar-width:thin;padding:2px 2px 11px}
-.clinic-service-grid::-webkit-scrollbar{height:7px}.clinic-service-grid::-webkit-scrollbar-track{border-radius:8px;background:#eef2ed}.clinic-service-grid::-webkit-scrollbar-thumb{border-radius:8px;background:#b9cbbd}
-.clinic-service-grid>.clinic-service-link{box-sizing:border-box;flex:0 0 calc((100% - 36px)/4);min-width:250px;scroll-snap-align:start}
-@media(max-width:760px){.clinic-service-grid{gap:10px}.clinic-service-grid>.clinic-service-link{flex-basis:min(84%,360px);min-width:0}}
+.clinic-service-carousel{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px}
+.clinic-service-carousel-arrow{width:40px;height:40px;border:1px solid #bbc7be!important;background:#fff!important;color:#245a45!important}
+.clinic-service-carousel-arrow:hover:not(.Mui-disabled){background:#e8f0e9!important}
+.clinic-service-carousel-arrow.Mui-disabled{color:#87948b!important;opacity:.55}
+.clinic-service-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 5px}
+.clinic-service-grid::-webkit-scrollbar{display:none}
+.clinic-service-grid>.clinic-service-link{box-sizing:border-box;flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}
+@media(max-width:1050px){.clinic-service-grid>.clinic-service-link{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:760px){.clinic-service-carousel{display:block}.clinic-service-carousel-arrow{display:none!important}.clinic-service-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible;padding:0;scroll-snap-type:none}.clinic-service-grid>.clinic-service-link{width:100%;min-height:94px;flex:initial}}

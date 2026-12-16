@@ -10,6 +10,7 @@ namespace VetCare.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
+[Authorize(Policy = "NonAdmin")]
 public class MedicalRecordsController : ControllerBase
 {
     private readonly IMedicalRecordService _medicalRecordService;
@@ -43,7 +44,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpGet("pets/{petId:guid}/timeline")]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<ActionResult<IReadOnlyList<MedicalTimelineItemDto>>>
         GetTimeline(Guid petId)
     {
@@ -59,7 +60,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<ActionResult<MedicalRecordResponseDto>> GetById(
         Guid id)
     {

@@ -37,13 +37,6 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
   .clinic-hero h1{font-size:clamp(36px,9vw,46px);letter-spacing:-1.6px}
   .clinic-hero-copy>p{font-size:13px}
   .clinic-hero-photo{aspect-ratio:1.24}
-  .clinic-hero-photo .clinic-hero-booking-card{width:min(58%,260px);min-height:0;top:4%;right:4%;padding:9px 10px;gap:5px;border-radius:12px}
-  .clinic-hero-booking-copy{gap:3px}
-  .clinic-hero-booking-copy small{font-size:8px}
-  .clinic-hero-booking-copy strong{font-size:clamp(9px,2.7vw,12px)}
-  .clinic-hero-booking-copy em{font-size:7px}
-  .clinic-hero-booking-icon{width:27px;height:27px;flex-basis:27px}
-  .clinic-hero-booking-icon svg{font-size:16px}
   .clinic-services{margin-top:24px}
   .clinic-services-heading{align-items:flex-start}
   .clinic-services-heading p{font-size:12px;line-height:1.5}

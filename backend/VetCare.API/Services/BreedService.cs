@@ -23,11 +23,14 @@ public class BreedService : IBreedService
     }
 
     public async Task<IReadOnlyList<BreedResponseDto>> GetBreedsAsync(
-        Guid? speciesId)
+        Guid? speciesId,
+        bool includeInactive = false)
     {
-        var query = _context.Breeds
-            .AsNoTracking()
-            .Where(breed => breed.IsActive);
+        var query = _context.Breeds.AsNoTracking();
+        if (!includeInactive)
+        {
+            query = query.Where(breed => breed.IsActive);
+        }
 
         if (speciesId.HasValue)
         {
@@ -119,6 +122,28 @@ public class BreedService : IBreedService
 
         await _context.SaveChangesAsync();
 
+        return true;
+    }
+
+    public async Task<bool> ReactivateBreedAsync(Guid id)
+    {
+        var breed = await _context.Breeds
+            .FirstOrDefaultAsync(item => item.Id == id && !item.IsActive);
+        if (breed is null)
+        {
+            return false;
+        }
+
+        var speciesIsActive = await _context.Species.AnyAsync(species =>
+            species.Id == breed.SpeciesId && species.IsActive);
+        if (!speciesIsActive)
+        {
+            throw new ConflictException(
+                "The breed cannot be reactivated while its species is inactive.");
+        }
+
+        breed.IsActive = true;
+        await _context.SaveChangesAsync();
         return true;
     }
 

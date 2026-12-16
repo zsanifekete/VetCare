@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VetCare.Application.DTOs.Species;
 using VetCare.Application.Interfaces;
+using System.Security.Claims;
 
 namespace VetCare.API.Controllers;
 
@@ -11,18 +12,28 @@ namespace VetCare.API.Controllers;
 public class BreedsController : ControllerBase
 {
     private readonly IBreedService _breedService;
+    private readonly IAdminDataService _adminDataService;
 
-    public BreedsController(IBreedService breedService)
+    public BreedsController(
+        IBreedService breedService,
+        IAdminDataService adminDataService)
     {
         _breedService = breedService;
+        _adminDataService = adminDataService;
     }
 
     [HttpGet]
     [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
     public async Task<ActionResult<IReadOnlyList<BreedResponseDto>>> GetBreeds(
-        [FromQuery] Guid? speciesId)
+        [FromQuery] Guid? speciesId,
+        [FromQuery] bool includeInactive = false)
     {
-        var breeds = await _breedService.GetBreedsAsync(speciesId);
+        if (includeInactive && !User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
+
+        var breeds = await _breedService.GetBreedsAsync(speciesId, includeInactive);
         Response.Headers.CacheControl = "private, max-age=300";
 
         return Ok(breeds);
@@ -48,6 +59,7 @@ public class BreedsController : ControllerBase
         CreateBreedRequestDto request)
     {
         var breed = await _breedService.CreateBreedAsync(request);
+        await RecordAuditAsync("Breed", breed.Id.ToString(), "created");
 
         return CreatedAtAction(
             nameof(GetBreedById),
@@ -66,6 +78,37 @@ public class BreedsController : ControllerBase
             return NotFound();
         }
 
+        await RecordAuditAsync("Breed", id.ToString(), "deactivated");
         return NoContent();
+    }
+
+    [HttpPatch("{id:guid}/reactivate")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> ReactivateBreed(Guid id)
+    {
+        var reactivated = await _breedService.ReactivateBreedAsync(id);
+        if (!reactivated)
+        {
+            return NotFound();
+        }
+
+        await RecordAuditAsync("Breed", id.ToString(), "reactivated");
+        return NoContent();
+    }
+
+    private Task RecordAuditAsync(string entityType, string entityId, string action)
+    {
+        var actorId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? throw new UnauthorizedAccessException();
+        var actorName = string.Join(
+            " ",
+            User.FindFirstValue(ClaimTypes.GivenName),
+            User.FindFirstValue(ClaimTypes.Surname)).Trim();
+        return _adminDataService.RecordAuditAsync(
+            actorId,
+            actorName,
+            action,
+            entityType,
+            entityId);
     }
 }

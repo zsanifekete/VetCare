@@ -156,6 +156,7 @@ public class OwnerService : IOwnerService
 
         if (owner is null ||
             !owner.IsActive ||
+            await _userManager.IsInRoleAsync(owner, "Admin") ||
             !await _userManager.IsInRoleAsync(owner, "PetOwner"))
         {
             return null;
@@ -181,6 +182,7 @@ public class OwnerService : IOwnerService
 
         if (owner is null ||
             !owner.IsActive ||
+            await _userManager.IsInRoleAsync(owner, "Admin") ||
             !await _userManager.IsInRoleAsync(owner, "PetOwner"))
         {
             return null;
@@ -209,6 +211,7 @@ public class OwnerService : IOwnerService
 
         if (owner is null ||
             !owner.IsActive ||
+            await _userManager.IsInRoleAsync(owner, "Admin") ||
             !await _userManager.IsInRoleAsync(owner, "PetOwner"))
         {
             return false;
@@ -216,12 +219,37 @@ public class OwnerService : IOwnerService
 
         owner.IsActive = false;
 
+        await UpdateSecurityStampAsync(owner);
         var result = await _userManager.UpdateAsync(owner);
 
         if (!result.Succeeded)
         {
             throw new InvalidOperationException(
                 string.Join(" ", result.Errors.Select(e => e.Description)));
+        }
+
+        return true;
+    }
+
+    public async Task<bool> ReactivateOwnerAsync(string id)
+    {
+        var owner = await _userManager.FindByIdAsync(id);
+
+        if (owner is null ||
+            owner.IsActive ||
+            await _userManager.IsInRoleAsync(owner, "Admin") ||
+            !await _userManager.IsInRoleAsync(owner, "PetOwner"))
+        {
+            return false;
+        }
+
+        owner.IsActive = true;
+        await UpdateSecurityStampAsync(owner);
+        var result = await _userManager.UpdateAsync(owner);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                string.Join(" ", result.Errors.Select(error => error.Description)));
         }
 
         return true;
@@ -240,7 +268,8 @@ public class OwnerService : IOwnerService
             throw new ConflictException("A fiók végleges törlése előtt deaktiváld a gazdit.");
         }
 
-        if (!await _userManager.IsInRoleAsync(owner, "PetOwner"))
+        if (await _userManager.IsInRoleAsync(owner, "Admin") ||
+            !await _userManager.IsInRoleAsync(owner, "PetOwner"))
         {
             return false;
         }
@@ -273,5 +302,15 @@ public class OwnerService : IOwnerService
             EmailConfirmed = owner.EmailConfirmed,
             CreatedAt = owner.CreatedAt
         };
+    }
+
+    private async Task UpdateSecurityStampAsync(ApplicationUser owner)
+    {
+        var result = await _userManager.UpdateSecurityStampAsync(owner);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                string.Join(" ", result.Errors.Select(error => error.Description)));
+        }
     }
 }

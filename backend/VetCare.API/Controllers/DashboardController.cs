@@ -1,6 +1,7 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using VetCare.Application.DTOs.Dashboard;
 using VetCare.Application.Interfaces;
 
 namespace VetCare.API.Controllers;
@@ -20,6 +21,13 @@ public class DashboardController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetDashboard()
     {
+        if (User.IsInRole("Admin"))
+        {
+            AdminDashboardResponseDto adminDashboard =
+                await _dashboardService.GetAdminDashboardAsync();
+            return Ok(adminDashboard);
+        }
+
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var isPetOwner = User.IsInRole("PetOwner");
         var isVeterinarian = User.IsInRole("Veterinarian");

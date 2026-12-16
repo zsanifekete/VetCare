@@ -22,11 +22,16 @@ public class SpeciesService : ISpeciesService
         _createValidator = createValidator;
     }
 
-    public async Task<IReadOnlyList<SpeciesResponseDto>> GetSpeciesAsync()
+    public async Task<IReadOnlyList<SpeciesResponseDto>> GetSpeciesAsync(
+        bool includeInactive = false)
     {
-        return await _context.Species
-            .AsNoTracking()
-            .Where(species => species.IsActive)
+        var query = _context.Species.AsNoTracking();
+        if (!includeInactive)
+        {
+            query = query.Where(species => species.IsActive);
+        }
+
+        return await query
             .OrderBy(species => species.Name)
             .Select(species => new SpeciesResponseDto
             {
@@ -106,6 +111,20 @@ public class SpeciesService : ISpeciesService
 
         await _context.SaveChangesAsync();
 
+        return true;
+    }
+
+    public async Task<bool> ReactivateSpeciesAsync(Guid id)
+    {
+        var species = await _context.Species
+            .FirstOrDefaultAsync(item => item.Id == id && !item.IsActive);
+        if (species is null)
+        {
+            return false;
+        }
+
+        species.IsActive = true;
+        await _context.SaveChangesAsync();
         return true;
     }
 

@@ -18,5 +18,7 @@ public interface IOwnerService
 
     Task<bool> DeactivateOwnerAsync(string id);
 
+    Task<bool> ReactivateOwnerAsync(string id);
+
     Task<bool> DeleteDeactivatedOwnerAsync(string id);
 }

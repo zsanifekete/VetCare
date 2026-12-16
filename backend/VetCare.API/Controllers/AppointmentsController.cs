@@ -21,6 +21,7 @@ public class AppointmentsController : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "Assistant,PetOwner")]
+    [Authorize(Policy = "NonAdmin")]
     public async Task<IActionResult> CreateAppointment(
         CreateAppointmentRequestDto request)
     {
@@ -127,6 +128,7 @@ public class AppointmentsController : ControllerBase
 
     [HttpPut("{id:guid}")]
     [Authorize(Roles = "Admin,Assistant")]
+    [Authorize(Policy = "NonAdmin")]
     public async Task<IActionResult> UpdateAppointment(
         Guid id,
         UpdateAppointmentRequestDto request)
@@ -146,6 +148,7 @@ public class AppointmentsController : ControllerBase
 
     [HttpPatch("{id:guid}/cancel")]
     [Authorize(Roles = "Admin,Assistant,PetOwner")]
+    [Authorize(Policy = "NonAdmin")]
     public async Task<IActionResult> CancelAppointment(Guid id)
     {
         string? ownerId = null;
@@ -175,6 +178,7 @@ public class AppointmentsController : ControllerBase
 
     [HttpPatch("{id:guid}/status")]
     [Authorize(Roles = "Admin,Assistant,Veterinarian")]
+    [Authorize(Policy = "NonAdmin")]
     public async Task<IActionResult> UpdateAppointmentStatus(
         Guid id,
         UpdateAppointmentStatusRequestDto request)

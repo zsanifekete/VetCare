@@ -26,12 +26,12 @@ function Shortcut({ to, children }: { to: string; children: string }) {
 
 export function DashboardPage() {
   const { user } = useAuth();
-  const role = user?.roles[0];
-  const isOwner = role === 'PetOwner';
-  const isVeterinarian = role === 'Veterinarian';
-  const isAssistant = role === 'Assistant';
-  const isAdmin = role === 'Admin';
-  const query = useQuery({ queryKey: ['dashboard'], queryFn: apiService.dashboard });
+  const isAdmin = user?.roles.includes('Admin') ?? false;
+  const role = isAdmin ? 'Admin' : user?.roles[0];
+  const isOwner = !isAdmin && role === 'PetOwner';
+  const isVeterinarian = !isAdmin && role === 'Veterinarian';
+  const isAssistant = !isAdmin && role === 'Assistant';
+  const query = useQuery({ queryKey: ['dashboard', role], queryFn: isAdmin ? apiService.adminDashboard : apiService.dashboard });
   const staffQuery = useQuery({ queryKey: ['staff'], queryFn: apiService.staff, enabled: isAdmin });
   const data = query.data as DashboardData | undefined;
 

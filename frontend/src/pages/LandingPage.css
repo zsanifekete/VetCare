@@ -26,13 +26,14 @@
 .clinic-secondary-link:hover{text-decoration:underline}
 .clinic-hero-photo{position:relative;height:auto;aspect-ratio:510/411;overflow:hidden;border-radius:19px;box-shadow:0 12px 30px rgba(37,76,58,.12);background:#e5ebe3}
 .clinic-hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:inherit}
-.clinic-hero-photo .clinic-hero-booking-card{position:absolute;z-index:2;top:4%;right:4%;width:37%;min-height:18%;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid rgba(222,224,216,.9);border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 8px 22px rgba(38,51,42,.16);color:#294a3a;text-align:left;text-transform:none;transition:box-shadow .18s ease,transform .18s ease,background .18s ease}
-.clinic-hero-photo .clinic-hero-booking-card:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 28px rgba(38,51,42,.22)}
-.clinic-hero-booking-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
-.clinic-hero-booking-copy small{color:#7d8981;font:700 clamp(8px,.72vw,10px) 'DM Sans',Arial,sans-serif;letter-spacing:.5px}
-.clinic-hero-booking-copy strong{color:#294a3a;font:800 clamp(11px,1vw,14px) Manrope,Arial,sans-serif;white-space:nowrap}
-.clinic-hero-booking-copy em{color:#77827c;font:500 clamp(8px,.72vw,10px) 'DM Sans',Arial,sans-serif;font-style:normal;white-space:nowrap}
-.clinic-hero-booking-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:50%;background:#f1f5f0;color:#3c715b}
+.clinic-hero-photo .clinic-hero-booking-card{position:absolute;z-index:2;top:3.5%;right:3.5%;box-sizing:border-box;width:38.5%;height:20.5%;max-width:calc(100% - 16px);min-width:0;min-height:0;padding:clamp(8px,1vw,12px);display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;border:1px solid #9eada4;border-radius:18px;background:#fff;background-clip:padding-box;box-shadow:0 8px 22px rgba(38,51,42,.16);color:#294a3a;text-align:left;text-transform:none;line-height:1.3;white-space:normal;transition:box-shadow .18s ease,background .18s ease}
+.clinic-hero-photo .clinic-hero-booking-card:hover{transform:none;background:#fff;box-shadow:0 10px 24px rgba(38,51,42,.2)}
+.clinic-hero-photo .clinic-hero-booking-card:focus-visible{outline:3px solid #bd7c56;outline-offset:2px}
+.clinic-hero-booking-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;overflow:hidden}
+.clinic-hero-booking-copy small{color:#66756e;font:700 clamp(8px,.72vw,10px)/1.3 'DM Sans',Arial,sans-serif;letter-spacing:.35px}
+.clinic-hero-booking-copy strong{color:#294a3a;font:800 clamp(11px,1vw,14px)/1.25 Manrope,Arial,sans-serif;white-space:nowrap}
+.clinic-hero-booking-copy em{color:#66756e;font:500 clamp(8px,.72vw,10px)/1.3 'DM Sans',Arial,sans-serif;font-style:normal;white-space:normal}
+.clinic-hero-booking-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;background:#f1f5f0;color:#3c715b}
 .clinic-hero-booking-icon svg{font-size:18px}
 .clinic-services{max-width:1380px;margin:42px auto 0}
 .clinic-section-label{margin:0 0 17px;color:#829087;font-size:9px;font-weight:800;letter-spacing:1.7px}
@@ -57,8 +58,8 @@
 .clinic-footer>a{font-size:10px}
 @media(max-width:1050px){.clinic-header{gap:20px}.clinic-nav{gap:19px}.clinic-header-actions{margin-left:4px}.clinic-hero{grid-template-columns:.9fr 1.1fr;padding-left:34px;gap:22px}.clinic-hero h1{font-size:43px}.clinic-about{grid-template-columns:1fr 1.4fr}.clinic-about-action{grid-column:2}}
 @media(max-width:760px){.clinic-home{padding:0 18px}.clinic-header{height:82px;flex-wrap:wrap;justify-content:space-between;gap:12px}.clinic-nav{display:none}.clinic-header-actions{margin-left:auto}.clinic-header-actions .MuiButton-root{height:38px;padding:0 14px}.clinic-brand-icon{width:36px;height:36px}.clinic-hero{padding:31px 24px 24px;grid-template-columns:1fr;gap:25px;border-radius:22px}.clinic-hero-copy{padding:0}.clinic-hero h1{font-size:clamp(39px,9vw,50px);margin:23px 0 13px}.clinic-hero-photo{height:auto;aspect-ratio:1.24}.clinic-hero-actions{gap:14px;margin-top:21px}.clinic-services{margin-top:29px}.clinic-service-grid{grid-template-columns:1fr;gap:11px}.clinic-service-card{min-height:82px;padding:14px 17px}.clinic-about{grid-template-columns:1fr;gap:13px;padding:23px;margin-top:25px}.clinic-about-action{grid-column:auto}.clinic-footer{padding:21px 0;flex-wrap:wrap;justify-content:flex-start}.clinic-footer>span{order:3;flex:1 0 100%}.clinic-footer>a{margin-left:auto}}
-@media(max-width:410px){.clinic-header-actions{gap:6px}.clinic-header-actions .MuiButton-root{font-size:10px;padding:0 11px}.clinic-header-actions .clinic-login{display:none}.clinic-hero{padding:25px 18px 19px}.clinic-hero-actions{align-items:flex-start;flex-direction:column}.clinic-hero-photo{aspect-ratio:1.12}.clinic-footer>a{margin-left:0}}
-@media(max-width:760px){.clinic-hero-photo .clinic-hero-booking-card{width:min(54%,255px);min-height:0;padding:10px 12px;border-radius:13px}.clinic-hero-booking-copy{gap:3px}.clinic-hero-booking-icon{width:29px;height:29px;flex-basis:29px}}
+@media(max-width:1050px){.clinic-hero-photo .clinic-hero-booking-card{width:42%;height:max(20%,44px);max-width:calc(100% - 20px);padding:8px;border-radius:15px;gap:6px}.clinic-hero-booking-copy{gap:2px}.clinic-hero-booking-copy small,.clinic-hero-booking-copy em{display:none}.clinic-hero-booking-copy strong{font-size:clamp(10px,1.2vw,12px);line-height:1.15;white-space:normal}.clinic-hero-booking-icon{width:24px;height:24px;flex-basis:24px}.clinic-hero-booking-icon svg{font-size:15px}}
+@media(max-width:410px){.clinic-header-actions{gap:6px}.clinic-header-actions .MuiButton-root{font-size:10px;padding:0 11px}.clinic-header-actions .clinic-login{display:none}.clinic-hero{padding:25px 18px 19px}.clinic-hero-actions{align-items:flex-start;flex-direction:column}.clinic-footer>a{margin-left:0}}
 
 /* Public pages: readable contrast without loud or high-glare colors. */
 .clinic-home{color:#20352c}

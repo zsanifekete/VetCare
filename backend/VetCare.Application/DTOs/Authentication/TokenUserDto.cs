@@ -9,4 +9,6 @@ public class TokenUserDto
     public string FirstName { get; set; } = string.Empty;
 
     public string LastName { get; set; } = string.Empty;
+
+    public string SecurityStamp { get; set; } = string.Empty;
 }

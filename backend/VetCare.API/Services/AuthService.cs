@@ -224,7 +224,8 @@ public class AuthService : IAuthService
             Id = user.Id,
             Email = user.Email ?? string.Empty,
             FirstName = user.FirstName,
-            LastName = user.LastName
+            LastName = user.LastName,
+            SecurityStamp = user.SecurityStamp ?? string.Empty
         };
 
         var (token, expiresAt) = _jwtTokenService.GenerateToken(

@@ -9,6 +9,7 @@ namespace VetCare.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Policy = "NonAdmin")]
 public class ExaminationsController : ControllerBase
 {
     private readonly IExaminationService _examinationService;
@@ -44,7 +45,7 @@ public class ExaminationsController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<IActionResult> GetExaminations()
     {
         string? ownerId = null;
@@ -66,7 +67,7 @@ public class ExaminationsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Roles = "Admin,Veterinarian,Assistant,PetOwner")]
+    [Authorize(Roles = "Veterinarian,Assistant,PetOwner")]
     public async Task<IActionResult> GetExaminationById(Guid id)
     {
         string? ownerId = null;

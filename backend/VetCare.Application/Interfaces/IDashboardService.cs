@@ -5,6 +5,8 @@ namespace VetCare.Application.Interfaces;
 
 public interface IDashboardService
 {
+    Task<AdminDashboardResponseDto> GetAdminDashboardAsync();
+
     Task<DashboardResponseDto> GetDashboardAsync(
         string? userId,
         bool isPetOwner,

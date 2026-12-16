@@ -57,3 +57,15 @@
 @media(max-width:980px){.vet-auth{padding:0 22px}.vet-auth-header{height:84px}.vet-auth-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.vet-auth-welcome{padding:36px 29px}.vet-auth-card{padding:38px 30px}.vet-auth-paw{width:92px;height:92px;right:28px;top:36px}.vet-auth-paw svg{font-size:39px}.vet-auth-welcome h2{font-size:34px;margin-top:48px}}
 @media(max-width:700px){.vet-auth{padding:0 14px}.vet-auth-header{height:74px}.vet-auth-home{font-size:10px}.vet-auth-grid{grid-template-columns:1fr;gap:14px}.vet-auth-welcome{padding:25px 22px;border-radius:20px}.vet-auth-pill{font-size:8px}.vet-auth-paw{width:67px;height:67px;right:19px;top:18px}.vet-auth-paw svg{font-size:30px}.vet-auth-welcome h2{margin:25px 0 10px;font-size:30px}.vet-auth-welcome>p{max-width:90%;font-size:11px}.vet-auth-benefits,.vet-auth-steps{gap:12px;margin-top:19px;padding-top:16px}.vet-auth-benefits>div:nth-child(n+3){display:none}.vet-auth-steps>div{gap:10px}.vet-auth-register-callout,.vet-auth-note{margin-top:16px;padding:12px 14px}.vet-auth-card{padding:28px 21px;border-radius:20px}.vet-auth-card h1{font-size:23px}.vet-auth-description{margin:9px 0 20px}.vet-auth-footer{padding:17px 0}.vet-auth-register-form{gap:12px}}
 @media(max-width:410px){.vet-auth-name-fields{grid-template-columns:1fr}.vet-auth-home{font-size:9px}.vet-auth-header{gap:8px}.vet-auth-brand b{font-size:17px}}
+
+/* Login and registration: clear labels, borders and low-glare secondary text. */
+.vet-auth{color:#20352c}
+.vet-auth-brand small,.vet-auth-home,.vet-auth-welcome>p,.vet-auth-benefits small,.vet-auth-steps small,.vet-auth-eyebrow,.vet-auth-description,.vet-auth-card .MuiFormHelperText-root,.vet-auth-switch,.vet-auth-staff-note span,.vet-auth-footer{color:#66756e}
+.vet-auth-card{border:1px solid #bbc7be}
+.vet-auth-card .MuiOutlinedInput-notchedOutline{border-color:#96a79d!important;border-width:1.25px!important}
+.vet-auth-card .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,.vet-auth-card .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline{border-color:#176b59!important;border-width:2px!important}
+.vet-auth-card .MuiInputLabel-root{color:#52675d}
+.vet-auth-card .MuiInputLabel-root.Mui-focused{color:#176b59}
+.vet-auth-form .MuiButton-root{background:#176b59}
+.vet-auth-form .MuiButton-root:hover{background:#105647}
+.vet-auth :where(a,button,input,[role="button"]):focus-visible{outline:3px solid #bd7c56;outline-offset:3px}

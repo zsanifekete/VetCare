@@ -59,3 +59,16 @@
 @media(max-width:760px){.clinic-home{padding:0 18px}.clinic-header{height:82px;flex-wrap:wrap;justify-content:space-between;gap:12px}.clinic-nav{display:none}.clinic-header-actions{margin-left:auto}.clinic-header-actions .MuiButton-root{height:38px;padding:0 14px}.clinic-brand-icon{width:36px;height:36px}.clinic-hero{padding:31px 24px 24px;grid-template-columns:1fr;gap:25px;border-radius:22px}.clinic-hero-copy{padding:0}.clinic-hero h1{font-size:clamp(39px,9vw,50px);margin:23px 0 13px}.clinic-hero-photo{height:auto;aspect-ratio:1.24}.clinic-hero-actions{gap:14px;margin-top:21px}.clinic-services{margin-top:29px}.clinic-service-grid{grid-template-columns:1fr;gap:11px}.clinic-service-card{min-height:82px;padding:14px 17px}.clinic-about{grid-template-columns:1fr;gap:13px;padding:23px;margin-top:25px}.clinic-about-action{grid-column:auto}.clinic-footer{padding:21px 0;flex-wrap:wrap;justify-content:flex-start}.clinic-footer>span{order:3;flex:1 0 100%}.clinic-footer>a{margin-left:auto}}
 @media(max-width:410px){.clinic-header-actions{gap:6px}.clinic-header-actions .MuiButton-root{font-size:10px;padding:0 11px}.clinic-header-actions .clinic-login{display:none}.clinic-hero{padding:25px 18px 19px}.clinic-hero-actions{align-items:flex-start;flex-direction:column}.clinic-hero-photo{aspect-ratio:1.12}.clinic-footer>a{margin-left:0}}
 @media(max-width:760px){.clinic-hero-photo .clinic-hero-booking-card{width:min(54%,255px);min-height:0;padding:10px 12px;border-radius:13px}.clinic-hero-booking-copy{gap:3px}.clinic-hero-booking-icon{width:29px;height:29px;flex-basis:29px}}
+
+/* Public pages: readable contrast without loud or high-glare colors. */
+.clinic-home{color:#20352c}
+.clinic-brand-name small,.clinic-nav a,.clinic-footer>a,.clinic-footer>span,.clinic-hero-copy>p,.clinic-section-label,.clinic-service-card p,.clinic-about>p,.clinic-price-card span,.clinic-price-card small,.clinic-contact-info-card p,.clinic-team-card>p{color:#66756e}
+.clinic-nav a,.clinic-footer>a,.clinic-secondary-link{font-weight:700}
+.clinic-nav a:hover,.clinic-footer>a:hover,.clinic-secondary-link:hover{color:#176b59}
+.clinic-service-card,.clinic-price-card,.clinic-about,.clinic-contact-info-card,.clinic-team-card,.clinic-hero-photo .clinic-hero-booking-card{border-color:#bbc7be}
+.clinic-service-card h3,.clinic-price-card h3,.clinic-about h2,.clinic-contact-info-card h2,.clinic-team-card h3{color:#263d33}
+.clinic-header-actions .clinic-login,.clinic-mobile-drawer-actions .clinic-login{border-color:#8fa197!important;color:#315544!important}
+.clinic-header-actions .clinic-booking,.clinic-hero-actions .MuiButton-root,.clinic-about-action .MuiButton-root,.clinic-mobile-drawer-actions .clinic-booking{background:#176b59!important}
+.clinic-header-actions .clinic-booking:hover,.clinic-hero-actions .MuiButton-root:hover,.clinic-about-action .MuiButton-root:hover{background:#105647!important}
+.clinic-hero-photo .clinic-hero-booking-card{border:1px solid #9eada4}
+.clinic-home :where(a,button,[role="button"]):focus-visible{outline:3px solid #bd7c56;outline-offset:3px}

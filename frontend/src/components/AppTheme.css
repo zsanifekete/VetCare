@@ -36,5 +36,24 @@
 .app-shell .MuiOutlinedInput-notchedOutline{border-color:#dfe4dc}
 .app-shell .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline{border-color:#91a996}
 .app-shell .MuiDialog-paper{border:1px solid #e9e9e1;border-radius:17px;background:#fff}
+
+/* Signed-in area: stronger separation and readable muted text. */
+.app-shell{color:#20352c}
+.main-shell,.page-content{color:#20352c}
+.sidebar-inner .nav-caption,.main-shell .breadcrumb,.page-content .eyebrow,.page-content .page-description,.sidebar-inner .sidebar-foot{color:#68776f}
+.sidebar-inner .nav-item{color:#40564a!important}
+.sidebar-inner .nav-item .MuiListItemIcon{color:#53675d}
+.sidebar-inner .nav-item.active{color:#145743!important;background:#dcebe1!important}
+.sidebar-inner .nav-item.active .MuiListItemIcon{color:#145743}
+.sidebar-inner .help-card span{color:#5e6d64}
+.main-shell .topbar{border-bottom:1px solid #bbc7be}
+.app-shell .MuiCard-root{border:1px solid #ccd5ce;box-shadow:0 3px 14px rgba(48,65,49,.05)}
+.app-shell .data-table th{color:#5d6d65;border-bottom:1px solid #c9d3cc;background:#f3f6f3}
+.app-shell .data-table td{color:#45574e}
+.app-shell .data-table tbody tr{border-bottom:1px solid #dfe5df}
+.app-shell .MuiOutlinedInput-notchedOutline{border-color:#96a79d!important;border-width:1.25px!important}
+.app-shell .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,.app-shell .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline{border-color:#176b59!important;border-width:2px!important}
+.app-shell .MuiButton-contained{background:#176b59}
+.app-shell .MuiButton-contained:hover{background:#105647}
 .app-shell .dialog-form .MuiTextField-root{margin-bottom:2px}
 @media(max-width:640px){.main-shell .topbar{padding:0 15px}.page-content{background:#fbfaf6}}

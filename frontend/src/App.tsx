@@ -1,20 +1,27 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth';
 import { AppLayout } from './components/AppLayout';
-import { LoginPage, RegisterPage } from './pages/AuthPages';
-import { RegistrationSentPage, EmailConfirmationPage, InvitationActivationPage } from './pages/AccountFlowPages';
-import { LandingPage } from './pages/LandingPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { PricingPage } from './pages/PricingPage';
-import { ClinicPage } from './pages/ClinicPage';
-import { ContactPage } from './pages/ContactPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { PetsPage } from './pages/PetsPage';
-import { OwnersPage } from './pages/OwnersPage';
-import { AppointmentsPage, ExaminationsPage, VaccinationsPage } from './pages/ClinicalPages';
-import { ProfilePage } from './pages/ProfilePage';
-import { PetDetailsPage } from './pages/PetDetailsPage';
-import { StaffPage } from './pages/StaffPage';
+
+const LoginPage = lazy(() => import('./pages/AuthPages').then(m => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/AuthPages').then(m => ({ default: m.RegisterPage })));
+const RegistrationSentPage = lazy(() => import('./pages/AccountFlowPages').then(m => ({ default: m.RegistrationSentPage })));
+const EmailConfirmationPage = lazy(() => import('./pages/AccountFlowPages').then(m => ({ default: m.EmailConfirmationPage })));
+const InvitationActivationPage = lazy(() => import('./pages/AccountFlowPages').then(m => ({ default: m.InvitationActivationPage })));
+const LandingPage = lazy(() => import('./pages/LandingPage').then(m => ({ default: m.LandingPage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
+const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
+const ClinicPage = lazy(() => import('./pages/ClinicPage').then(m => ({ default: m.ClinicPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
+const PetsPage = lazy(() => import('./pages/PetsPage').then(m => ({ default: m.PetsPage })));
+const OwnersPage = lazy(() => import('./pages/OwnersPage').then(m => ({ default: m.OwnersPage })));
+const AppointmentsPage = lazy(() => import('./pages/ClinicalPages').then(m => ({ default: m.AppointmentsPage })));
+const ExaminationsPage = lazy(() => import('./pages/ClinicalPages').then(m => ({ default: m.ExaminationsPage })));
+const VaccinationsPage = lazy(() => import('./pages/ClinicalPages').then(m => ({ default: m.VaccinationsPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then(m => ({ default: m.ProfilePage })));
+const PetDetailsPage = lazy(() => import('./pages/PetDetailsPage').then(m => ({ default: m.PetDetailsPage })));
+const StaffPage = lazy(() => import('./pages/StaffPage').then(m => ({ default: m.StaffPage })));
 
 function Protected({children,roles}:{children:React.ReactNode;roles?:string[]}){
   const {user}=useAuth();
@@ -27,7 +34,7 @@ function Shell({children,roles}:{children:React.ReactNode;roles?:string[]}){
 }
 
 export default function App(){
-  return <Routes>
+  return <Suspense fallback={<div className="loading" role="status" aria-live="polite">Betöltés…</div>}><Routes>
     <Route path="/" element={<LandingPage/>}/>
     <Route path="/szolgaltatasok" element={<ServicesPage/>}/>
     <Route path="/arlista" element={<PricingPage/>}/>
@@ -48,5 +55,5 @@ export default function App(){
     <Route path="/oltasok" element={<Shell><VaccinationsPage/></Shell>}/>
     <Route path="/profil" element={<Shell><ProfilePage/></Shell>}/>
     <Route path="*" element={<Navigate to="/" replace/>}/>
-  </Routes>;
+  </Routes></Suspense>;
 }

@@ -22,6 +22,7 @@ public class SpeciesController : ControllerBase
     public async Task<ActionResult<IReadOnlyList<SpeciesResponseDto>>> GetSpecies()
     {
         var species = await _speciesService.GetSpeciesAsync();
+        Response.Headers.CacheControl = "private, max-age=300";
 
         return Ok(species);
     }

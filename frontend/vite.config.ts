@@ -6,6 +6,25 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      sourcemap: false,
+      cssCodeSplit: true,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/@mui') || id.includes('node_modules/@emotion')) {
+              return 'mui-vendor';
+            }
+            if (id.includes('node_modules/@tanstack')) {
+              return 'query-vendor';
+            }
+            if (id.includes('node_modules/axios')) {
+              return 'http-vendor';
+            }
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {

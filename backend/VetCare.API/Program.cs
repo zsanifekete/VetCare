@@ -62,6 +62,7 @@ if (!builder.Environment.IsEnvironment("Testing"))
         options.UseNpgsql(connectionString));
 }
 
+    builder.Services.AddResponseCompression();
 builder.Services.AddInfrastructure(); builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IEmailSender, EmailSender>();
@@ -96,6 +97,7 @@ await IdentitySeeder.SeedAdminAsync(app.Services);
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseResponseCompression();
 
 if (app.Environment.IsDevelopment())
 {

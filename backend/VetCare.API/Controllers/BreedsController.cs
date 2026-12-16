@@ -23,6 +23,7 @@ public class BreedsController : ControllerBase
         [FromQuery] Guid? speciesId)
     {
         var breeds = await _breedService.GetBreedsAsync(speciesId);
+        Response.Headers.CacheControl = "private, max-age=300";
 
         return Ok(breeds);
     }

@@ -1,7 +1,11 @@
 import axios from 'axios';
 import type { Appointment, AuthResponse, Breed, DashboardData, Examination, Owner, Pet, PetInput, RegistrationResponse, Species, StaffInvitationResponse, StaffUser, TimelineItem, Vaccination, Veterinarian } from './types';
 
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api', headers: { 'Content-Type': 'application/json' } });
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  timeout: 15_000,
+  headers: { 'Content-Type': 'application/json' },
+});
 api.interceptors.request.use((config) => { const token = localStorage.getItem('vetcare-token'); if (token) config.headers.Authorization = `Bearer ${token}`; return config; });
 api.interceptors.response.use((response) => response, (error) => { if (error.response?.status === 401) window.dispatchEvent(new Event('vetcare:unauthorized')); return Promise.reject(error); });
 export function errorMessage(error: unknown) { if (axios.isAxiosError(error)) { const data = error.response?.data; if (typeof data === 'string') return data; if (data?.detail) return data.detail; if (data?.title) return data.title; if (data?.message) return data.message; if (data?.errors) return Object.values(data.errors).flat().join(' '); if (!error.response) return 'Nem érhető el a szerver. Ellenőrizd az API-címet és azt, hogy fut-e a backend.'; } return 'Váratlan hiba történt. Próbáld újra.'; }
